@@ -1,4 +1,3 @@
-import { assetUrl } from "@openfront/shared/AssetUrls";
 import { LitElement, html } from "lit";
 import { customElement } from "lit/decorators.js";
 import "./CosmeticBackground";
@@ -57,13 +56,50 @@ export class PlayPage extends LitElement {
             </button>
 
             <div
-              class="col-start-2 flex items-center justify-center min-w-0"
+              class="col-start-2 flex items-center justify-center min-w-0 gap-1.5"
+              role="img"
+              aria-label="OpenPixel — Pixel Strategy Command"
             >
-              <img
-                src=${assetUrl("images/OpenPixelLogo.svg")}
-                alt="OpenPixel"
-                class="h-[34px] w-auto max-w-[188px] drop-shadow-[0_0_12px_rgba(87,220,205,.12)]"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64"
+                class="h-[34px] w-[34px] shrink-0 drop-shadow-[0_0_9px_rgba(87,220,205,.18)]"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <path
+                  d="M17 3h30l14 10v21L50 49 32 61 14 49 3 34V13z"
+                  fill="#0d2b37"
+                  stroke="#65d9d3"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M19 9h26l9 7v17L44 45 32 54 20 45 10 33V16z"
+                  fill="#0b1c2a"
+                  stroke="#e9c17b"
+                  stroke-width="1.5"
+                />
+                <g fill="#72e6dd">
+                  <rect x="21" y="18" width="8" height="28" />
+                  <rect x="29" y="18" width="17" height="8" />
+                  <rect x="29" y="29" width="14" height="8" />
+                  <rect x="40" y="24" width="7" height="7" />
+                </g>
+                <g fill="#f1c47d">
+                  <rect x="9" y="15" width="5" height="5" />
+                  <rect x="50" y="15" width="5" height="5" />
+                  <rect x="12" y="40" width="5" height="5" />
+                  <rect x="47" y="40" width="5" height="5" />
+                </g>
+              </svg>
+              <span class="flex min-w-0 flex-col items-start leading-none">
+                <span class="whitespace-nowrap text-[13px] font-black tracking-[.08em] text-slate-50">
+                  OPEN <span class="text-amber-300">PIXEL</span>
+                </span>
+                <span class="mt-1 whitespace-nowrap text-[5px] font-bold tracking-[.19em] text-cyan-100/55">
+                  PIXEL STRATEGY COMMAND
+                </span>
+              </span>
             </div>
 
             <!-- Right slot: bell, help, settings and the profile control. The menu is
