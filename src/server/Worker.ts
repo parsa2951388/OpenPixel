@@ -399,6 +399,11 @@ export async function startWorker() {
   // and returns it, so callers don't need to know the sharding. nginx (and the
   // vite dev proxy) randomly route here to spread new games across workers.
   app.post("/api/create_game", async (req, res) => {
+    if (ServerEnv.soloOnly()) {
+      return res.status(503).json({
+        error: "Multiplayer game creation is under development.",
+      });
+    }
     // Identify the creator from their token. Never accept persistentID directly.
     const authHeader = req.headers.authorization;
     if (!authHeader?.startsWith("Bearer ")) {
