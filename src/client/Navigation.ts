@@ -1,4 +1,5 @@
 import { loadModal } from "./LazyModals";
+import { showUnderDevelopment, underDevelopmentFeatureForPage } from "./UnderDevelopment";
 
 export function closeMobileSidebar() {
   const sidebar = document.getElementById("sidebar-menu");
@@ -16,6 +17,15 @@ export function closeMobileSidebar() {
 
 export function initNavigation() {
   const showPage = (pageId: string) => {
+    const unavailableFeature = underDevelopmentFeatureForPage(pageId);
+    if (unavailableFeature !== null) {
+      // Keep navigation controls visible, but do not mount API-backed pages
+      // until their OpenPixel services are implemented.
+      closeMobileSidebar();
+      showUnderDevelopment(unavailableFeature);
+      return;
+    }
+
     window.currentPageId = pageId;
 
     // Close mobile sidebar if a nav item was clicked
