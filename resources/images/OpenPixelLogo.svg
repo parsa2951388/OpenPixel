@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 156" role="img" aria-labelledby="title desc">
+  <title id="title">OpenPixel</title><desc id="desc">OpenPixel real-time strategy game logo</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55d6ff"/><stop offset="1" stop-color="#8b7bff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8)">
+    <rect x="0" y="0" width="140" height="140" rx="28" fill="#101827"/>
+    <path d="M22 44h20V24h20v20h20v20H62v20H42V64H22z" fill="url(#g)"/>
+    <path d="M82 64h18v18H82zM100 82h16v18H94V88h6zM62 102h20v14H62z" fill="#ffb454"/>
+    <path d="M22 82h20v20H22z" fill="#55d6ff" opacity=".8"/>
+  </g>
+  <text x="174" y="91" fill="#f3f6ff" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="2">OPENPIXEL</text>
+  <text x="178" y="126" fill="#a8b7cf" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="5">REAL-TIME STRATEGY</text>
+</svg>
