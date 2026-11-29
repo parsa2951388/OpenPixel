@@ -4,6 +4,8 @@ import { PublicGameInfo, PublicGames } from "@openfront/shared/WireSchemas";
 import { html, LitElement, nothing, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { ClientEnv } from "src/client/ClientEnv";
+import { GameEnv } from "@openfront/shared/configuration/Env";
+import { showUnderDevelopment } from "./UnderDevelopment";
 import { getDesktopSessionState } from "./Auth";
 import {
   canJoinTrustedLobby,
@@ -578,6 +580,15 @@ export class GameModeSelector extends LitElement {
   }
 
   private openLobbyFeed(refreshList = false) {
+    // This hosted build is intentionally solo-first. Do not keep a socket and
+    // retry loop alive for a public-lobby API that is not deployed.
+    if (ClientEnv.env() === GameEnv.Dev) {
+      this.feedWanted = false;
+      this.feedGaveUp = false;
+      this.lobbies = null;
+      this.lobbySocket.stop();
+      return;
+    }
     this.feedWanted = true;
     this.feedGaveUp = false;
     if (lobbyFeedSuspended(this.desktopSessionState)) {
@@ -599,6 +610,7 @@ export class GameModeSelector extends LitElement {
    */
   private offlineForLobbies(): boolean {
     return (
+      ClientEnv.env() === GameEnv.Dev ||
       lobbyFeedSuspended(this.desktopSessionState) ||
       this.backendOutage ||
       this.feedGaveUp
@@ -606,16 +618,19 @@ export class GameModeSelector extends LitElement {
   }
 
   private renderLobbiesUnavailable() {
-    // A gated desktop session has its remedy in the status bar, and the feed
-    // stays closed until it is taken, so a Retry here could only do nothing.
-    const canRetry = !lobbyFeedSuspended(this.desktopSessionState);
-    // "Offline" is only ever said of a gated desktop session. An outage is
-    // our servers not answering, which is not the player being offline.
-    const message = !canRetry
-      ? "mode_selector.offline_lobbies"
-      : this.backendOutage
-        ? "mode_selector.servers_unreachable"
-        : "mode_selector.lobbies_unreachable";
+    const standaloneSoloBuild = ClientEnv.env() === GameEnv.Dev;
+    // A standalone build has no public-lobby API; a retry would only repeat a
+    // request to an intentionally absent service.
+    const canRetry =
+      !standaloneSoloBuild &&
+      !lobbyFeedSuspended(this.desktopSessionState);
+    const message = standaloneSoloBuild
+      ? "mode_selector.multiplayer_under_development"
+      : !canRetry
+        ? "mode_selector.offline_lobbies"
+        : this.backendOutage
+          ? "mode_selector.servers_unreachable"
+          : "mode_selector.lobbies_unreachable";
     return html`<div
       class="openpixel-lobbies-unavailable flex flex-col items-center justify-center gap-3 h-44 sm:h-full rounded-xl bg-surface/60 px-6 text-center text-sm font-medium text-white/60"
     >
@@ -726,35 +741,17 @@ export class GameModeSelector extends LitElement {
             translateText("main.create"),
             this.openHostLobby,
             SECONDARY_ACTION,
-            undefined,
-            true,
           )}
           ${this.renderSmallActionCard(
             translateText("mode_selector.ranked_title"),
             this.openRankedMenu,
             SECONDARY_ACTION,
-            undefined,
-            true,
-            // Ranked admits trusted accounts only. A trusted viewer gets the
-            // green open lock; anyone else meets the red locks and the trust
-            // popup inside the ranked modal. Small, so it clears the label on
-            // narrow (mobile) buttons.
-            this.viewerTrusted
-              ? trustLockIcon(true, {
-                  tooltipTitle: translateText(
-                    "mode_selector.ranked_trust_tooltip_title",
-                  ),
-                  position: "top-1 right-1",
-                  small: true,
-                })
-              : nothing,
           )}
           ${this.renderSmallActionCard(
             translateText("main.join"),
             this.openJoinLobby,
             SECONDARY_ACTION,
             this.hostedLobbyCount(),
-            true,
           )}
         </div>
 
@@ -868,15 +865,12 @@ export class GameModeSelector extends LitElement {
 
   private openRankedMenu = () => {
     if (this.inLobby) return;
-    if (this.blockedFromApiAction()) return;
-    if (!this.validateUsername()) return;
-    window.showPage?.("page-ranked");
+    showUnderDevelopment("ranked");
   };
 
   private openDetailedView = () => {
     if (this.inLobby) return;
-    if (!this.validateUsername()) return;
-    window.showPage?.("page-detailed-view");
+    showUnderDevelopment("multiplayer");
   };
 
   private openSinglePlayerModal = () => {
@@ -899,22 +893,12 @@ export class GameModeSelector extends LitElement {
 
   private openHostLobby = () => {
     if (this.inLobby) return;
-    if (this.blockedFromApiAction()) return;
-    if (!this.validateUsername()) return;
-    whenModalLoaded("host-lobby-modal", () => {
-      if (this.inLobby) return;
-      (document.querySelector("host-lobby-modal") as HostLobbyModal)?.open();
-    });
+    showUnderDevelopment("multiplayer");
   };
 
   private openJoinLobby = () => {
     if (this.inLobby) return;
-    if (this.blockedFromApiAction()) return;
-    if (!this.validateUsername()) return;
-    whenModalLoaded("join-lobby-modal", () => {
-      if (this.inLobby) return;
-      (document.querySelector("join-lobby-modal") as JoinLobbyModal)?.open();
-    });
+    showUnderDevelopment("multiplayer");
   };
 
   // Number of open hosted lobbies waiting in the browser; shown as a chip
