@@ -1,3 +1,4 @@
+import { GameEnv } from "@openfront/shared/configuration/Env";
 import type { FriendEntry, UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { ReactiveController, ReactiveControllerHost } from "lit";
 import version from "resources/version.txt?raw";
@@ -12,7 +13,6 @@ import {
   publishFriendRequests,
 } from "../FriendsApi";
 import { latestUserMeResponse } from "../NavAccountButton";
-import { GameEnv } from "@openfront/shared/configuration/Env";
 import { ClientEnv } from "../ClientEnv";
 import { getGamesPlayed } from "../Utils";
 
