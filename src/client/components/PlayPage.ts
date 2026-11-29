@@ -57,12 +57,12 @@ export class PlayPage extends LitElement {
             </button>
 
             <div
-              class="col-start-2 flex items-center justify-center text-malibu-blue min-w-0"
+              class="col-start-2 flex items-center justify-center min-w-0"
             >
               <img
-                src=${assetUrl("images/OpenFrontLogo.svg")}
-                alt="OpenFront"
-                class="h-full w-auto"
+                src=${assetUrl("images/OpenPixelLogo.svg")}
+                alt="OpenPixel"
+                class="h-[30px] w-auto max-w-[174px]"
               />
             </div>
 
@@ -78,17 +78,70 @@ export class PlayPage extends LitElement {
           </div>
         </div>
 
+        <!-- Mobile top-bar clearance; the fixed navigation stays above this content. -->
+        <div class="lg:hidden h-[calc(env(safe-area-inset-top)+56px)]"></div>
+
+        <!-- OpenPixel strategic theatre: original vector artwork, independent of map assets. -->
+        <section class="openpixel-theatre" aria-labelledby="openpixel-theatre-title">
+          <div class="openpixel-theatre__topline">
+            <span class="openpixel-theatre__eyebrow" data-i18n="openpixel_home.eyebrow"></span>
+            <span class="openpixel-theatre__online">
+              <span class="openpixel-theatre__online-dot" aria-hidden="true"></span>
+              <span data-i18n="openpixel_home.system_online"></span>
+            </span>
+          </div>
+
+          <div class="openpixel-theatre__map" aria-hidden="true">
+            <svg viewBox="0 0 640 320" role="presentation" focusable="false">
+              <defs>
+                <linearGradient id="openpixel-land" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6ce8dd" stop-opacity=".2"></stop>
+                  <stop offset="100%" stop-color="#3b9eb1" stop-opacity=".035"></stop>
+                </linearGradient>
+                <linearGradient id="openpixel-border" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#85fff0"></stop>
+                  <stop offset="100%" stop-color="#3ba9bd"></stop>
+                </linearGradient>
+              </defs>
+              <g class="openpixel-theatre__radar">
+                <circle cx="318" cy="158" r="72"></circle>
+                <circle cx="318" cy="158" r="112"></circle>
+                <circle cx="318" cy="158" r="150" stroke-dasharray="3 9"></circle>
+                <path d="M318 18V298M178 158H458" stroke-dasharray="2 12"></path>
+              </g>
+              <path class="openpixel-theatre__coast" d="M82 130 116 113 157 118 179 82 226 64 252 42 285 55 317 43 346 66 385 65 410 86 451 91 475 116 468 144 492 164 470 190 443 188 426 218 392 212 366 238 330 231 304 247 278 232 250 242 224 220 193 222 177 196 148 189 136 162 106 164Z"></path>
+              <path class="openpixel-theatre__coast-detail" d="M118 131 166 130 193 96 233 82 259 65 284 76 316 66 349 87 388 86 418 105 451 110M154 173 190 177 211 205 246 208 273 228 304 218 333 231 360 211 390 216 413 193 448 194"></path>
+              <g class="openpixel-theatre__target">
+                <circle cx="318" cy="158" r="36"></circle>
+                <circle cx="318" cy="158" r="8"></circle>
+                <path d="M318 108V126M318 190V208M268 158H286M350 158H368"></path>
+              </g>
+              <circle class="openpixel-theatre__marker" cx="230" cy="115" r="5"></circle>
+              <circle class="openpixel-theatre__marker openpixel-theatre__marker--gold" cx="405" cy="91" r="4"></circle>
+              <circle class="openpixel-theatre__marker" cx="438" cy="208" r="5"></circle>
+              <circle class="openpixel-theatre__marker openpixel-theatre__marker--gold" cx="318" cy="158" r="7"></circle>
+            </svg>
+          </div>
+
+          <div class="openpixel-theatre__status">
+            <span class="openpixel-theatre__status-label" data-i18n="openpixel_home.status_label"></span>
+            <strong data-i18n="openpixel_home.status_ready"></strong>
+            <span class="openpixel-theatre__progress" aria-hidden="true"><span></span></span>
+          </div>
+
+          <div class="openpixel-theatre__coordinates">
+            <strong>OP / 001</strong>
+            <span data-i18n="openpixel_home.network_name"></span>
+          </div>
+          <div class="openpixel-theatre__corner-mark" aria-hidden="true">PX—01</div>
+        </section>
+
         <!-- Top strip: news + identity on the left, Streaming Now on the right. The 2fr/1fr
              split only exists while the panel is live (.streaming-live via has-[]) —
              otherwise the left column takes the full row. -->
         <div
           class="group/strip w-full pb-4 lg:pb-0 sm:compact:pb-0 flex flex-col gap-4 sm:-mx-4 sm:w-[calc(100%+2rem)] lg:mx-0 lg:w-full lg:grid lg:grid-cols-1 lg:has-[.streaming-live]:grid-cols-[2fr_1fr] lg:gap-4 lg:items-stretch"
         >
-          <!-- Mobile: spacer for fixed top bar -->
-          <div
-            class="lg:hidden h-[calc(env(safe-area-inset-top)+56px)] -mb-4"
-          ></div>
-
           <!-- Jingle Jam (GOSH Charity), 1–14 Dec: full width above news and identity.
                Hidden unless /jinglejam.json says otherwise. -->
           <jj-banner class="block lg:col-span-full min-w-0"></jj-banner>
@@ -121,6 +174,15 @@ export class PlayPage extends LitElement {
           <streaming-now
             class="hidden lg:flex lg:h-full lg:flex-col w-full min-w-0"
           ></streaming-now>
+        </div>
+
+        <div class="openpixel-operations-heading px-4 sm:px-0">
+          <div>
+            <span class="openpixel-operations-heading__eyebrow" data-i18n="openpixel_home.operations_eyebrow"></span>
+            <h1 id="openpixel-theatre-title" data-i18n="openpixel_home.operations_title"></h1>
+            <p data-i18n="openpixel_home.operations_hint"></p>
+          </div>
+          <span class="openpixel-operations-heading__index" aria-hidden="true">FIELD / 01</span>
         </div>
 
         <game-mode-selector></game-mode-selector>

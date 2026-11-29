@@ -945,3 +945,403 @@ unit-display .tutorial-highlight::after {
 .unit-display-more-end::after {
   opacity: 1;
 }
+
+
+/* -------------------------------------------------------------------------
+   OpenPixel command theatre — home-screen visual layer
+   ------------------------------------------------------------------------- */
+.openpixel-theatre {
+  position: relative;
+  isolation: isolate;
+  min-height: 238px;
+  margin: 0 0.75rem 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(106, 231, 220, 0.27);
+  border-radius: 24px;
+  color: #e6fbfa;
+  background:
+    radial-gradient(ellipse at 42% 52%, rgba(32, 164, 164, 0.19), transparent 43%),
+    radial-gradient(ellipse at 100% 0%, rgba(33, 99, 125, 0.18), transparent 48%),
+    linear-gradient(138deg, #0d2935 0%, #091d2a 56%, #081522 100%);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255,255,255,0.055);
+}
+.openpixel-theatre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(111, 218, 210, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 218, 210, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(110deg, black, transparent 86%);
+}
+.openpixel-theatre::after {
+  content: "";
+  position: absolute;
+  inset: auto -12% -58% 20%;
+  height: 85%;
+  z-index: -1;
+  border: 1px solid rgba(89, 217, 205, 0.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(89,217,205,.025), 0 0 0 48px rgba(89,217,205,.02);
+}
+.openpixel-theatre__topline {
+  position: absolute;
+  z-index: 3;
+  top: 17px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.openpixel-theatre__eyebrow,
+.openpixel-theatre__online,
+.openpixel-theatre__status-label,
+.openpixel-theatre__coordinates,
+.openpixel-theatre__corner-mark {
+  font-family: var(--font-display);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.openpixel-theatre__eyebrow {
+  color: rgba(195, 228, 230, 0.65);
+}
+.openpixel-theatre__online {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8ce8d9;
+  white-space: nowrap;
+}
+.openpixel-theatre__online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #79ebc9;
+  box-shadow: 0 0 12px rgba(121,235,201,.85);
+}
+.openpixel-theatre__map {
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  left: 0;
+  width: 78%;
+  height: 84%;
+  pointer-events: none;
+  opacity: 0.93;
+}
+.openpixel-theatre__map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(87, 220, 205, 0.13));
+}
+.openpixel-theatre__radar circle,
+.openpixel-theatre__radar path {
+  fill: none;
+  stroke: rgba(108, 225, 214, 0.2);
+  stroke-width: 1.2;
+}
+.openpixel-theatre__radar circle:nth-child(3) {
+  stroke: rgba(232, 198, 126, 0.25);
+}
+.openpixel-theatre__coast {
+  fill: url(#openpixel-land);
+  stroke: url(#openpixel-border);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.openpixel-theatre__coast-detail {
+  fill: none;
+  stroke: rgba(114, 223, 212, 0.26);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.openpixel-theatre__target circle:first-child {
+  fill: rgba(232, 190, 113, 0.035);
+  stroke: rgba(239, 204, 132, 0.4);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+}
+.openpixel-theatre__target circle:nth-child(2) {
+  fill: #f0c77f;
+  stroke: rgba(255, 229, 174, 0.55);
+  stroke-width: 5;
+}
+.openpixel-theatre__target path {
+  fill: none;
+  stroke: #f0c77f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.openpixel-theatre__marker {
+  fill: #70e4d7;
+  stroke: rgba(112, 228, 215, 0.3);
+  stroke-width: 7;
+  paint-order: stroke fill;
+}
+.openpixel-theatre__marker--gold {
+  fill: #eac17d;
+  stroke: rgba(234, 193, 125, 0.2);
+}
+.openpixel-theatre__status {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 52px;
+  width: min(47%, 238px);
+  padding: 12px 13px 11px;
+  border: 1px solid rgba(104, 221, 211, 0.22);
+  border-radius: 15px;
+  background: rgba(4, 17, 26, 0.78);
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+  backdrop-filter: blur(12px);
+}
+.openpixel-theatre__status-label {
+  display: block;
+  color: rgba(200, 226, 228, .58);
+  font-size: .55rem;
+  letter-spacing: .15em;
+}
+.openpixel-theatre__status strong {
+  display: block;
+  margin-top: 6px;
+  color: #83e7d8;
+  font-size: clamp(.65rem, 2.2vw, .82rem);
+  line-height: 1.35;
+  letter-spacing: .08em;
+  text-wrap: balance;
+}
+.openpixel-theatre__progress {
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(116, 161, 166, .2);
+}
+.openpixel-theatre__progress > span {
+  display: block;
+  width: 72%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #45bdb9, #a5e8c9);
+  box-shadow: 0 0 10px rgba(105, 228, 210, .4);
+}
+.openpixel-theatre__coordinates {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 17px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: rgba(196, 220, 222, .53);
+  font-size: .58rem;
+  letter-spacing: .18em;
+}
+.openpixel-theatre__coordinates strong {
+  color: #edc47c;
+}
+.openpixel-theatre__corner-mark {
+  position: absolute;
+  top: 58px;
+  right: 18px;
+  color: rgba(146, 205, 207, .35);
+  font-size: .55rem;
+}
+.openpixel-operations-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 .1rem;
+}
+.openpixel-operations-heading__eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #e7bf7b;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.openpixel-operations-heading h1 {
+  margin: 0;
+  color: #f3fbfc;
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.openpixel-operations-heading p {
+  margin: 5px 0 0;
+  color: rgba(196, 215, 221, .57);
+  font-size: .78rem;
+}
+.openpixel-operations-heading__index {
+  padding-bottom: 3px;
+  color: rgba(124, 191, 194, .43);
+  font-family: var(--font-display);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.openpixel-mobile-header {
+  background: rgba(5, 20, 30, .96) !important;
+  border-color: rgba(100, 222, 211, .16) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.22);
+  backdrop-filter: blur(18px);
+}
+.openpixel-mobile-header button,
+.openpixel-mobile-header nav-utility-icons,
+.openpixel-mobile-header nav-account-menu {
+  color: #e5f1f3;
+}
+.openpixel-action-card {
+  min-height: 64px;
+  border: 1px solid rgba(104, 215, 207, .19);
+  border-radius: 17px !important;
+  letter-spacing: .055em !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 8px 22px rgba(0,0,0,.12);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.openpixel-action-card:not(:disabled):active {
+  transform: scale(.985);
+}
+.openpixel-action-primary {
+  color: #edffff !important;
+  border-color: rgba(120, 236, 221, .43) !important;
+  background: linear-gradient(135deg, #145d6b, #0b4253 58%, #103044) !important;
+  box-shadow: 0 7px 24px rgba(27, 159, 159, .14), inset 0 1px rgba(255,255,255,.09);
+}
+.openpixel-action-primary:not(:disabled):hover {
+  filter: brightness(1.13);
+  box-shadow: 0 0 0 1px rgba(114, 231, 218, .24), 0 12px 28px rgba(27, 159, 159, .19);
+}
+.openpixel-action-secondary {
+  color: #d7e9eb !important;
+  border-color: rgba(105, 192, 196, .2) !important;
+  background: linear-gradient(135deg, rgba(18, 46, 60, .95), rgba(11, 29, 43, .96)) !important;
+}
+.openpixel-action-secondary:not(:disabled):hover {
+  border-color: rgba(112, 221, 212, .48) !important;
+  background: linear-gradient(135deg, rgba(25, 68, 79, .98), rgba(13, 43, 58, .98)) !important;
+  box-shadow: 0 0 0 1px rgba(112, 221, 212, .12), 0 10px 24px rgba(0,0,0,.18);
+}
+.openpixel-action-tutorial {
+  color: #201b12 !important;
+  border: 1px solid rgba(245, 204, 126, .68) !important;
+  background: linear-gradient(135deg, #f3d28e, #d9ad61) !important;
+  box-shadow: 0 8px 22px rgba(206, 163, 91, .13);
+}
+.openpixel-action-tutorial:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+.openpixel-lobbies-unavailable {
+  border: 1px solid rgba(100, 205, 202, .15);
+  border-radius: 18px !important;
+  background: linear-gradient(140deg, rgba(15, 42, 55, .82), rgba(8, 24, 37, .88)) !important;
+  color: rgba(211, 231, 232, .68) !important;
+}
+.openpixel-lobbies-unavailable button {
+  min-height: 44px;
+  padding-inline: 1.25rem;
+  border: 1px solid rgba(120, 228, 218, .22);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #176b7e, #0e536c) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+  text-transform: none;
+}
+.openpixel-upcoming-button {
+  border-color: rgba(106, 214, 207, .2) !important;
+  border-radius: 13px !important;
+  background: rgba(15, 39, 51, .76) !important;
+  backdrop-filter: blur(12px);
+}
+.openpixel-upcoming-button:hover {
+  border-color: rgba(106, 231, 220, .48) !important;
+  background: rgba(19, 58, 69, .88) !important;
+}
+game-mode-selector {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .openpixel-theatre {
+    min-height: 292px;
+    margin: 0 0 1.35rem;
+    border-radius: 27px;
+  }
+  .openpixel-theatre__topline {
+    top: 21px;
+    left: 24px;
+    right: 24px;
+  }
+  .openpixel-theatre__map {
+    top: 4%;
+    left: 7%;
+    width: 69%;
+    height: 90%;
+  }
+  .openpixel-theatre__status {
+    right: 28px;
+    bottom: 58px;
+    width: 245px;
+    padding: 15px 17px 14px;
+  }
+  .openpixel-theatre__coordinates {
+    left: 25px;
+    bottom: 22px;
+  }
+  .openpixel-theatre__corner-mark {
+    top: 67px;
+    right: 25px;
+  }
+  .openpixel-action-card {
+    min-height: 68px;
+    border-radius: 18px !important;
+  }
+}
+@media (max-width: 390px) {
+  .openpixel-theatre {
+    min-height: 220px;
+    margin-inline: .6rem;
+  }
+  .openpixel-theatre__topline {
+    left: 13px;
+    right: 13px;
+  }
+  .openpixel-theatre__map {
+    left: -7%;
+    width: 91%;
+    opacity: .84;
+  }
+  .openpixel-theatre__status {
+    right: 11px;
+    bottom: 48px;
+    width: 51%;
+    padding: 10px 10px 9px;
+  }
+  .openpixel-theatre__status-label {
+    font-size: .49rem;
+  }
+  .openpixel-theatre__coordinates {
+    left: 13px;
+    bottom: 14px;
+    gap: 7px;
+    font-size: .5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .openpixel-action-card {
+    transition: none;
+  }
+}

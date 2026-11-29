@@ -3910,5 +3910,15 @@
     "you_won": "You Won!",
     "your_team": "Your team won!",
     "youtube_tutorial": "Need some help?"
+  },
+  "openpixel_home": {
+    "eyebrow": "TACTICAL COMMAND / LIVE THEATRE",
+    "system_online": "NETWORK ONLINE",
+    "status_label": "THEATRE STATUS",
+    "status_ready": "READY FOR DEPLOYMENT",
+    "network_name": "GLOBAL CONFLICT NETWORK",
+    "operations_eyebrow": "OPERATIONS",
+    "operations_title": "Choose your operation",
+    "operations_hint": "Select a mode and enter the battlefield"
   }
 }
