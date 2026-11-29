@@ -1,5 +1,8 @@
 import { loadModal } from "./LazyModals";
-import { showUnderDevelopment, underDevelopmentFeatureForPage } from "./UnderDevelopment";
+import {
+  showUnderDevelopment,
+  underDevelopmentFeatureForPage,
+} from "./UnderDevelopment";
 
 export function closeMobileSidebar() {
   const sidebar = document.getElementById("sidebar-menu");
