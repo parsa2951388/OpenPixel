@@ -80,20 +80,21 @@ export class MobileNavBar extends LitElement {
       <div
         class="flex-1 w-full flex flex-col justify-start overflow-y-auto lg:pt-[clamp(1rem,3vh,4rem)] lg:pb-[clamp(0.5rem,2vh,2rem)] lg:px-[clamp(1rem,1.5vw,2rem)] pt-4 pb-4 px-5 gap-4 lg:gap-[clamp(1rem,3vh,3rem)]"
       >
-        <!-- Logo + Menu -->
-        <div
-          class="flex flex-col text-malibu-blue mb-4 ml-[clamp(0.2rem,0.4vw,0.4vh)]"
-        >
-          <div class="flex flex-col items-center gap-1">
-            <img
-              src=${assetUrl("images/OpenPixelLogo.svg")}
-              alt="OpenPixel"
-              class="w-auto h-auto max-w-[220px] max-h-[4.5rem]"
-            />
-            <div
-              id="game-version"
-              class="l-header__highlightText text-center"
-            ></div>
+        <!-- OpenPixel identity: mark and wordmark occupy separate columns. -->
+        <div class="mb-3 flex min-w-0 items-center gap-3 text-malibu-blue">
+          <img
+            src=${assetUrl("images/OpenPixelMark.svg")}
+            alt="OpenPixel"
+            class="h-12 w-10 shrink-0 object-contain"
+          />
+          <div class="flex min-w-0 flex-col items-start leading-none">
+            <span class="whitespace-nowrap text-lg font-black tracking-[.08em] text-slate-50">
+              OPEN <span class="text-amber-300">PIXEL</span>
+            </span>
+            <span class="mt-1 whitespace-nowrap text-[6px] font-bold tracking-[.19em] text-cyan-100/55">
+              PIXEL STRATEGY COMMAND
+            </span>
+            <div id="game-version" class="l-header__highlightText mt-1"></div>
           </div>
         </div>
         <!-- Mobile Navigation Menu Items (same order as the desktop bar) -->
