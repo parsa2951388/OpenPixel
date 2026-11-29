@@ -3,10 +3,9 @@ import { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { PublicGameInfo, PublicGames } from "@openfront/shared/WireSchemas";
 import { html, LitElement, nothing, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { ClientEnv } from "src/client/ClientEnv";
 import { GameEnv } from "@openfront/shared/configuration/Env";
+import { ClientEnv } from "src/client/ClientEnv";
 import { showUnderDevelopment } from "./UnderDevelopment";
-
 import { getDesktopSessionState } from "./Auth";
 import {
   canJoinTrustedLobby,
