@@ -18,6 +18,7 @@ import {
   updateAccountNavButton,
 } from "../NavAccountButton";
 import { closeMobileSidebar } from "../Navigation";
+import { showUnderDevelopment } from "../UnderDevelopment";
 import { levelFraction } from "../Progression";
 import {
   PROVISIONAL_PROGRESS_CHANGED,
@@ -477,11 +478,9 @@ export class NavAccountMenu extends LitElement {
   // Portal players sign in through the SDK prompt; everyone else through
   // the account modal's login options.
   private signIn(): void {
-    if (gamePortal.isOnGamePortal()) {
-      void gamePortal.showAuthPrompt();
-      return;
-    }
-    window.showPage?.("page-account");
+    // Keep the account/sign-in entry point visible while identity services are
+    // being built; do not launch an external OAuth or portal flow yet.
+    showUnderDevelopment("authentication");
   }
 
   // Same copy + toast the account modal's share button gives.
