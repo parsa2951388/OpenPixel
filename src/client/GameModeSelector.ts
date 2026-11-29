@@ -6,6 +6,14 @@ import { customElement, state } from "lit/decorators.js";
 import { ClientEnv } from "src/client/ClientEnv";
 import { GameEnv } from "@openfront/shared/configuration/Env";
 import { showUnderDevelopment } from "./UnderDevelopment";
+
+function isStandaloneDevDemo(): boolean {
+  try {
+    return ClientEnv.env() === GameEnv.Dev;
+  } catch {
+    return false;
+  }
+}
 import { getDesktopSessionState } from "./Auth";
 import {
   canJoinTrustedLobby,
@@ -582,7 +590,7 @@ export class GameModeSelector extends LitElement {
   private openLobbyFeed(refreshList = false) {
     // This hosted build is intentionally solo-first. Do not keep a socket and
     // retry loop alive for a public-lobby API that is not deployed.
-    if (ClientEnv.env() === GameEnv.Dev) {
+    if (isStandaloneDevDemo()) {
       this.feedWanted = false;
       this.feedGaveUp = false;
       this.lobbies = null;
@@ -610,7 +618,7 @@ export class GameModeSelector extends LitElement {
    */
   private offlineForLobbies(): boolean {
     return (
-      ClientEnv.env() === GameEnv.Dev ||
+      isStandaloneDevDemo() ||
       lobbyFeedSuspended(this.desktopSessionState) ||
       this.backendOutage ||
       this.feedGaveUp
@@ -618,7 +626,7 @@ export class GameModeSelector extends LitElement {
   }
 
   private renderLobbiesUnavailable() {
-    const standaloneSoloBuild = ClientEnv.env() === GameEnv.Dev;
+    const standaloneSoloBuild = isStandaloneDevDemo();
     // A standalone build has no public-lobby API; a retry would only repeat a
     // request to an intentionally absent service.
     const canRetry =
