@@ -326,6 +326,22 @@ export class WorkerLobbyService {
 
   private setupUpgradeHandler() {
     this.server.on("upgrade", (request, socket, head) => {
+      if (ServerEnv.soloOnly()) {
+        const body = "Multiplayer is under development.";
+        socket.end(
+          [
+            "HTTP/1.1 503 Service Unavailable",
+            "Connection: close",
+            "Content-Type: text/plain; charset=utf-8",
+            `Content-Length: ${Buffer.byteLength(body)}`,
+            "Cache-Control: no-store",
+            "",
+            body,
+          ].join("\r\n"),
+        );
+        this.log.info("Rejected WebSocket upgrade: solo-only mode");
+        return;
+      }
       const pathname = (request.url ?? "").split("?")[0];
       if (pathname === "/lobbies" || pathname.endsWith("/lobbies")) {
         this.lobbiesWss.handleUpgrade(request, socket, head, (ws) => {
