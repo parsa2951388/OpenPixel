@@ -1,6 +1,12 @@
 {
   "icons": [
     {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/images/OpenPixelIcon.svg",
+      "type": "image/svg+xml"
+    },
+    {
       "purpose": "maskable",
       "sizes": "512x512",
       "src": "/icons/icon512_maskable.png",
@@ -14,12 +20,16 @@
     }
   ],
   "orientation": "any",
-  "display_override": ["fullscreen", "minimal-ui"],
+  "display_override": [
+    "fullscreen",
+    "minimal-ui"
+  ],
   "display": "standalone",
   "dir": "auto",
   "lang": "en",
-  "name": "OpenFront.io",
-  "short_name": "OpenFront",
+  "name": "OpenPixel",
+  "short_name": "OpenPixel",
   "start_url": "/",
-  "id": "/"
+  "id": "/",
+  "description": "OpenPixel — real-time territorial strategy"
 }
