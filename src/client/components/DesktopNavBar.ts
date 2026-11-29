@@ -56,18 +56,21 @@ export class DesktopNavBar extends LitElement {
       <nav
         class="hidden lg:flex w-full bg-zinc-900/90 backdrop-blur-md items-center justify-center gap-8 py-4 shrink-0 z-50 relative compact:[zoom:0.75]"
       >
-        <div class="flex flex-col items-center justify-center">
-          <div class="h-8">
-            <img
-              class="block h-full aspect-[1364/259]"
-              src=${assetUrl("images/OpenPixelLogo.svg")}
-              alt="OpenPixel"
-            />
+        <div class="flex shrink-0 items-center gap-2.5 min-w-0">
+          <img
+            class="h-10 w-9 shrink-0 object-contain"
+            src=${assetUrl("images/OpenPixelMark.svg")}
+            alt="OpenPixel"
+          />
+          <div class="flex min-w-0 flex-col items-start justify-center leading-none">
+            <span class="whitespace-nowrap text-[1.05rem] font-black tracking-[.08em] text-slate-50">
+              OPEN <span class="text-amber-300">PIXEL</span>
+            </span>
+            <span class="mt-1 whitespace-nowrap text-[6px] font-bold tracking-[.19em] text-cyan-100/55">
+              PIXEL STRATEGY COMMAND
+            </span>
+            <div id="game-version" class="l-header__highlightText mt-1"></div>
           </div>
-          <div
-            id="game-version"
-            class="l-header__highlightText text-center"
-          ></div>
         </div>
         <button
           class="nav-menu-item ${
