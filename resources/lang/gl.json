@@ -9,7 +9,7 @@
     "close": "Pechar"
   },
   "main": {
-    "title": "OpenFront (ALFA)",
+    "title": "OpenPixel (ALFA)",
     "join_discord": "Únete ó Discord!",
     "login_discord": "Iniciar sesión con Discord",
     "checking_login": "Comprobando a sesión...",
@@ -581,7 +581,7 @@
       "hand": "Man",
       "radiation": "Radiación",
       "openfront_qr": "Código QR de OpenFront.io",
-      "openfront": "OpenFront",
+      "openfront": "OpenPixel",
       "t_rex": "Tiranosauro",
       "embelem": "Emblema",
       "contributor": "Contribuidor",
