@@ -19,6 +19,14 @@ import { isDesktopShell } from "./DesktopShell";
 import { pagePin } from "./PagePin";
 import { isReplayShellHost } from "./VersionedReplay";
 
+function isStandaloneDevDemo(): boolean {
+  try {
+    return ClientEnv.env() === GameEnv.Dev;
+  } catch {
+    return false;
+  }
+}
+
 // Multi-server v2 (docs/MultiServer.md, "Server list v2"): the API says which
 // servers are running, on which commit, and whether they take new games.
 //
@@ -411,7 +419,7 @@ function warnMalformedOnce(detail: unknown): void {
  * attempt leaves `cached` alone — the last good list keeps serving.
  */
 function fetchOnce(): Promise<ServerList | null> {
-  if (ClientEnv.env() === GameEnv.Dev) {
+  if (isStandaloneDevDemo()) {
     // The standalone OpenPixel demo has no central server-list API. Its own
     // game host is already in BOOTSTRAP_CONFIG, so keep the local fallback
     // instead of polling an absent localhost API.
@@ -445,7 +453,7 @@ function fetchOnce(): Promise<ServerList | null> {
  * rather than to a live server.
  */
 export function startServerListPolling(): void {
-  if (ClientEnv.env() === GameEnv.Dev) return;
+  if (isStandaloneDevDemo()) return;
   if (polling) return;
   try {
     if (safeSite() === undefined) return;
