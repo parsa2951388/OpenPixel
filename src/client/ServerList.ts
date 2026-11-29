@@ -1,4 +1,5 @@
 import { GameID } from "@openfront/engine-api/Schemas";
+import { GameEnv } from "@openfront/shared/configuration/Env";
 import {
   commitsMatch,
   isCommitLike,
@@ -410,6 +411,12 @@ function warnMalformedOnce(detail: unknown): void {
  * attempt leaves `cached` alone — the last good list keeps serving.
  */
 function fetchOnce(): Promise<ServerList | null> {
+  if (ClientEnv.env() === GameEnv.Dev) {
+    // The standalone OpenPixel demo has no central server-list API. Its own
+    // game host is already in BOOTSTRAP_CONFIG, so keep the local fallback
+    // instead of polling an absent localhost API.
+    return Promise.resolve(null);
+  }
   if (inflight !== null) return inflight;
   const site = safeSite();
   if (site === undefined) return Promise.resolve(null);
@@ -438,6 +445,7 @@ function fetchOnce(): Promise<ServerList | null> {
  * rather than to a live server.
  */
 export function startServerListPolling(): void {
+  if (ClientEnv.env() === GameEnv.Dev) return;
   if (polling) return;
   try {
     if (safeSite() === undefined) return;
