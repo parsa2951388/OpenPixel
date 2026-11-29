@@ -53,6 +53,12 @@ RUN --mount=type=cache,target=/root/.npm \
 # Final production image
 FROM base
 
+# The production container runs the TypeScript server through tsx. The upstream
+# package classifies tsx as a development dependency, so install the exact
+# lockfile version globally for the runtime image instead of dropping it with
+# npm ci --omit=dev.
+RUN npm install --global --ignore-scripts tsx@4.22.4
+
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     nginx \
@@ -113,4 +119,5 @@ else
 fi
 EOF
 RUN chmod +x /usr/local/bin/start.sh
+EXPOSE 80
 ENTRYPOINT ["/usr/local/bin/start.sh"]
