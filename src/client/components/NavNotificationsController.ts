@@ -16,6 +16,14 @@ import { GameEnv } from "@openfront/shared/configuration/Env";
 import { ClientEnv } from "../ClientEnv";
 import { getGamesPlayed } from "../Utils";
 
+function isStandaloneDevDemo(): boolean {
+  try {
+    return ClientEnv.env() === GameEnv.Dev;
+  } catch {
+    return false;
+  }
+}
+
 const HELP_SEEN_KEY = "helpSeen";
 const STORE_SEEN_HASH_KEY = "storeSeenHash";
 const NEWS_SEEN_VERSION_KEY = "newsSeenVersion";
@@ -79,7 +87,7 @@ class NavNotificationsStore {
 
     this._helpSeen = localStorage.getItem(HELP_SEEN_KEY) === "true";
 
-    if (ClientEnv.env() !== GameEnv.Dev) {
+    if (!isStandaloneDevDemo()) {
       getCosmeticsHash()
         .then((hash: string | null) => {
           const seenHash = localStorage.getItem(STORE_SEEN_HASH_KEY);
@@ -122,7 +130,7 @@ class NavNotificationsStore {
 
   private applyUserMeResponse(response: UserMeResponse | false): void {
     const generation = ++this.authGeneration;
-    if (ClientEnv.env() === GameEnv.Dev) {
+    if (isStandaloneDevDemo()) {
       this.stopFriendRequestPolling();
       this.friendRequestsEnabled = false;
       this.setFriendRequests([]);
@@ -312,7 +320,7 @@ class NavNotificationsStore {
 
   onStoreClick = (): void => {
     this._hasNewCosmetics = false;
-    if (ClientEnv.env() !== GameEnv.Dev) {
+    if (!isStandaloneDevDemo()) {
       getCosmeticsHash()
         .then((hash: string | null) => {
           if (hash !== null) {
