@@ -12,6 +12,8 @@ import {
   publishFriendRequests,
 } from "../FriendsApi";
 import { latestUserMeResponse } from "../NavAccountButton";
+import { GameEnv } from "@openfront/shared/configuration/Env";
+import { ClientEnv } from "../ClientEnv";
 import { getGamesPlayed } from "../Utils";
 
 const HELP_SEEN_KEY = "helpSeen";
@@ -77,13 +79,15 @@ class NavNotificationsStore {
 
     this._helpSeen = localStorage.getItem(HELP_SEEN_KEY) === "true";
 
-    getCosmeticsHash()
-      .then((hash: string | null) => {
-        const seenHash = localStorage.getItem(STORE_SEEN_HASH_KEY);
-        this._hasNewCosmetics = hash !== null && hash !== seenHash;
-        this.notify();
-      })
-      .catch(() => {});
+    if (ClientEnv.env() !== GameEnv.Dev) {
+      getCosmeticsHash()
+        .then((hash: string | null) => {
+          const seenHash = localStorage.getItem(STORE_SEEN_HASH_KEY);
+          this._hasNewCosmetics = hash !== null && hash !== seenHash;
+          this.notify();
+        })
+        .catch(() => {});
+    }
 
     const currentVersion = normalizedVersion();
     const seenVersion = localStorage.getItem(NEWS_SEEN_VERSION_KEY);
@@ -118,6 +122,12 @@ class NavNotificationsStore {
 
   private applyUserMeResponse(response: UserMeResponse | false): void {
     const generation = ++this.authGeneration;
+    if (ClientEnv.env() === GameEnv.Dev) {
+      this.stopFriendRequestPolling();
+      this.friendRequestsEnabled = false;
+      this.setFriendRequests([]);
+      return;
+    }
     this.stopFriendRequestPolling();
     this.friendRequestsEnabled = false;
     this.setFriendRequests([]);
@@ -302,13 +312,15 @@ class NavNotificationsStore {
 
   onStoreClick = (): void => {
     this._hasNewCosmetics = false;
-    getCosmeticsHash()
-      .then((hash: string | null) => {
-        if (hash !== null) {
-          localStorage.setItem(STORE_SEEN_HASH_KEY, hash);
-        }
-      })
-      .catch(() => {});
+    if (ClientEnv.env() !== GameEnv.Dev) {
+      getCosmeticsHash()
+        .then((hash: string | null) => {
+          if (hash !== null) {
+            localStorage.setItem(STORE_SEEN_HASH_KEY, hash);
+          }
+        })
+        .catch(() => {});
+    }
     this.notify();
   };
 
