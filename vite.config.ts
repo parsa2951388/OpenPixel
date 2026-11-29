@@ -301,7 +301,7 @@ export default defineConfig(({ mode }) => {
       : undefined,
     instanceId: JSON.stringify(env.INSTANCE_ID ?? "DEV_ID"),
     manifestHref: buildAssetUrl("manifest.json", assetManifest, cdnBase),
-    faviconHref: buildAssetUrl("images/Favicon.svg", assetManifest, cdnBase),
+    faviconHref: buildAssetUrl("images/OpenPixelIcon.svg", assetManifest, cdnBase),
     appleTouchIconHref: buildAssetUrl(
       "icons/icon512_maskable.png",
       assetManifest,
