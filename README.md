@@ -2,11 +2,7 @@
 <p align="center">A real-time territorial strategy game and community fork of OpenFrontIO.</p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="proprietary/images/OpenFrontLogoDark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="proprietary/images/OpenFrontLogo.svg">
-    <img src="proprietary/images/OpenFrontLogo.svg" alt="Original OpenFrontIO artwork retained with attribution" width="300">
-  </picture>
+  <img src="resources/images/OpenPixelLogo.svg" alt="OpenPixel logo" width="360">
 </p>
 
 **OpenPixel** is a community-maintained playable fork based on the OpenFrontIO codebase. It focuses on territorial control, expansion, alliances, and real-time strategy across geographical maps. OpenPixel is not the official OpenFront service.
