@@ -578,15 +578,9 @@ export class GameModeSelector extends LitElement {
   }
 
   private openLobbyFeed(refreshList = false) {
-    // This hosted build is intentionally solo-first. Do not keep a socket and
-    // retry loop alive for a public-lobby API that is not deployed.
-    if (isStandaloneDevDemo()) {
-      this.feedWanted = false;
-      this.feedGaveUp = false;
-      this.lobbies = null;
-      this.lobbySocket.stop();
-      return;
-    }
+    // Public multiplayer is enabled in the OpenPixel deployment. Keep the
+    // server-list socket alive in dev and production alike; lack of a lobby
+    // API should surface as a retryable connection state, not a feature gate.
     this.feedWanted = true;
     this.feedGaveUp = false;
     if (lobbyFeedSuspended(this.desktopSessionState)) {
@@ -608,7 +602,6 @@ export class GameModeSelector extends LitElement {
    */
   private offlineForLobbies(): boolean {
     return (
-      isStandaloneDevDemo() ||
       lobbyFeedSuspended(this.desktopSessionState) ||
       this.backendOutage ||
       this.feedGaveUp
