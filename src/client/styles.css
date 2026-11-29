@@ -1055,8 +1055,9 @@ unit-display .tutorial-highlight::after {
 .openpixel-theatre__coast {
   fill: url(#openpixel-land);
   stroke: url(#openpixel-border);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
+  stroke-width: 2.6;
+  stroke-linejoin: miter;
+  shape-rendering: crispEdges;
 }
 .openpixel-theatre__coast-detail {
   fill: none;
@@ -1199,6 +1200,10 @@ unit-display .tutorial-highlight::after {
   border-color: rgba(100, 222, 211, .16) !important;
   box-shadow: 0 8px 26px rgba(0,0,0,.22);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.openpixel-mobile-header img {
+  image-rendering: pixelated;
 }
 .openpixel-mobile-header button,
 .openpixel-mobile-header nav-utility-icons,
@@ -1344,4 +1349,17 @@ game-mode-selector {
   .openpixel-action-card {
     transition: none;
   }
+}
+
+
+/* Small-screen interaction and reduced-motion safeguards for OpenPixel. */
+.openpixel-action-card { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (max-width: 640px) {
+  .openpixel-theatre { min-height: 246px; }
+  .openpixel-theatre__map { width: 82%; }
+  .openpixel-action-card { min-height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .openpixel-theatre__online-dot { animation: none !important; }
+  .openpixel-action-card, .openpixel-action-card * { transition-duration: 0ms !important; }
 }
