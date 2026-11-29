@@ -19,14 +19,14 @@ export class PlayPage extends LitElement {
     return html`
       <div
         id="page-play"
-        class="flex flex-col gap-2 w-full px-0 lg:px-4 min-h-0"
+        class="flex flex-col gap-2 w-full px-0 lg:px-4 min-h-0 pb-[env(safe-area-inset-bottom)]"
       >
         <token-login class="absolute"></token-login>
         <rewards-modal class="absolute"></rewards-modal>
 
         <!-- Mobile: Fixed top bar -->
         <div
-          class="lg:hidden fixed left-0 right-0 top-[var(--top-ad-height,0px)] z-40 pt-[env(safe-area-inset-top)] bg-surface border-b border-white/10"
+          class="openpixel-mobile-header lg:hidden fixed left-0 right-0 top-[var(--top-ad-height,0px)] z-40 pt-[env(safe-area-inset-top)] bg-surface border-b border-white/10"
         >
           <div
             class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center h-14 px-2 gap-2"
@@ -62,7 +62,7 @@ export class PlayPage extends LitElement {
               <img
                 src=${assetUrl("images/OpenPixelLogo.svg")}
                 alt="OpenPixel"
-                class="h-[30px] w-auto max-w-[174px]"
+                class="h-[34px] w-auto max-w-[188px] drop-shadow-[0_0_12px_rgba(87,220,205,.12)]"
               />
             </div>
 
