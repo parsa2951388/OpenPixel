@@ -7,19 +7,11 @@ import { ClientEnv } from "src/client/ClientEnv";
 import { GameEnv } from "@openfront/shared/configuration/Env";
 import { showUnderDevelopment } from "./UnderDevelopment";
 
-function isStandaloneDevDemo(): boolean {
-  try {
-    return ClientEnv.env() === GameEnv.Dev;
-  } catch {
-    return false;
-  }
-}
 import { getDesktopSessionState } from "./Auth";
 import {
   canJoinTrustedLobby,
   lobbyCard,
   mapAspectRatios,
-  trustLockIcon,
   trustRequiredDialog,
   viewerIsSignedIn,
   viewerIsTrusted,
@@ -34,9 +26,7 @@ import {
   type DesktopUpdateState,
 } from "./DesktopShell";
 import { gamePortal } from "./GamePortal";
-import type { HostLobbyModal } from "./HostLobbyModal";
 import { showInGameAlert } from "./InGameModal";
-import type { JoinLobbyModal } from "./JoinLobbyModal";
 import { whenModalLoaded } from "./LazyModals";
 import { PublicLobbySocket } from "./LobbySocket";
 import type { JoinLobbyEvent } from "./Main";
@@ -63,6 +53,14 @@ import {
   translateText,
 } from "./Utils";
 import { isReplayShellHost } from "./VersionedReplay";
+
+function isStandaloneDevDemo(): boolean {
+  try {
+    return ClientEnv.env() === GameEnv.Dev;
+  } catch {
+    return false;
+  }
+}
 
 const PRIMARY_ACTION = "openpixel-action-primary";
 const SECONDARY_ACTION = "openpixel-action-secondary";
