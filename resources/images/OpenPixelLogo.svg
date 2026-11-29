@@ -1,31 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 156" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
   <title id="title">OpenPixel</title>
-  <desc id="desc">OpenPixel pixel shield insignia and wordmark</desc>
-  <defs>
-    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6ce8dd"/>
-      <stop offset="1" stop-color="#3b8fa8"/>
-    </linearGradient>
-  </defs>
-  <rect x="7" y="7" width="142" height="142" rx="24" fill="#0b1c2a" stroke="#367a88" stroke-width="2"/>
-  <path d="M56 19h20v7h20v8h16v24h8v23h-8v17h-9v17H91v9H76v8H56v-8H41v-9H26V98h-9V81H9V58h8V34h16v-8h23z"
-        fill="#0d2b37" stroke="url(#shield)" stroke-width="4"/>
-  <path d="M56 32h20v7h16v8h12v17h8v15h-8v15h-8v12H80v8H52v-8H36V94h-8V79h-8V64h8V47h12v-8h16z"
-        fill="none" stroke="#e9c17b" stroke-width="2"/>
-  <g fill="#72e6dd">
-    <rect x="49" y="45" width="12" height="12"/>
-    <rect x="61" y="33" width="24" height="12"/>
-    <rect x="85" y="45" width="12" height="12"/>
-    <rect x="37" y="57" width="12" height="36"/>
-    <rect x="97" y="57" width="12" height="36"/>
-    <rect x="49" y="69" width="48" height="12"/>
+  <desc id="desc">OpenPixel turquoise pixel shield and gold-accented wordmark</desc>
+  <g transform="translate(22 9) scale(1.48)">
+    <path d="M16 5h40v6h8v43h-6v10h-8v10H42v7H30v-7H22V74h-8V64H8V54H8V11h8z"
+          fill="#0b1c2a" stroke="#65d9d3" stroke-width="2.2"/>
+    <path d="M20 13h32v5h6v34h-6v9h-8v8H28v-8h-8v-9h-6V18h6z"
+          fill="#0e2d38" stroke="#e9c17b" stroke-width="1"/>
+    <g fill="#f1c47d">
+      <rect x="25" y="25" width="7" height="38"/>
+      <rect x="32" y="25" width="17" height="7"/>
+      <rect x="49" y="32" width="6" height="8"/>
+      <rect x="32" y="40" width="18" height="7"/>
+      <rect x="43" y="47" width="7" height="8"/>
+    </g>
+    <g fill="#72e6dd">
+      <rect x="17" y="18" width="5" height="5"/>
+      <rect x="50" y="18" width="5" height="5"/>
+      <rect x="14" y="54" width="5" height="5"/>
+      <rect x="53" y="54" width="5" height="5"/>
+      <rect x="32" y="69" width="7" height="4"/>
+    </g>
   </g>
-  <g fill="#f1c47d">
-    <rect x="21" y="34" width="8" height="8"/>
-    <rect x="111" y="34" width="8" height="8"/>
-    <rect x="21" y="102" width="8" height="8"/>
-    <rect x="111" y="102" width="8" height="8"/>
-  </g>
-  <text x="176" y="91" fill="#f4fbff" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="2">OPENPIXEL</text>
-  <text x="180" y="126" fill="#8fb9c2" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">PIXEL STRATEGY COMMAND</text>
+  <text x="146" y="88" fill="#f4fbff" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="900" letter-spacing="2">OPEN<tspan fill="#f1c47d">PIXEL</tspan></text>
+  <text x="150" y="123" fill="#8fb9c2" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">PIXEL STRATEGY COMMAND</text>
 </svg>
