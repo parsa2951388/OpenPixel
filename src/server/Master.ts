@@ -166,7 +166,11 @@ export async function startMaster() {
   // A server that registers schedules nothing until the API calls it open: a
   // mistyped letter must not mint lobbies under a letter routed elsewhere.
   const registers = checkinBody(0) !== null;
-  lobbyService = new MasterLobbyService(playlist, log, registers);
+  lobbyService = new MasterLobbyService(
+    playlist,
+    log,
+    registers || ServerEnv.soloOnly(),
+  );
 
   const INSTANCE_ID =
     ServerEnv.env() === GameEnv.Dev
