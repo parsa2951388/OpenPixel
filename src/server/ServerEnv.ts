@@ -36,6 +36,12 @@ export class ServerEnv {
   static env(): GameEnv {
     return ServerEnv.gameEnv;
   }
+  // The hosted OpenPixel preview is solo-first until its account, lobby and
+  // authoritative multiplayer services are deployed. Keep this explicit so
+  // a future production environment can safely enable those routes.
+  static soloOnly(): boolean {
+    return process.env.OPENPIXEL_SOLO_ONLY === "true";
+  }
   static gameEnvName(): string {
     switch (ServerEnv.gameEnv) {
       case GameEnv.Dev:
