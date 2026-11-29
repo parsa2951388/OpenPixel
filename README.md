@@ -1,14 +1,17 @@
+<h1 align="center">OpenPixel</h1>
+<p align="center">A real-time territorial strategy game and community fork of OpenFrontIO.</p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="proprietary/images/OpenFrontLogoDark.svg">
     <source media="(prefers-color-scheme: light)" srcset="proprietary/images/OpenFrontLogo.svg">
-    <img src="proprietary/images/OpenFrontLogo.svg" alt="OpenFrontIO Logo" width="300">
+    <img src="proprietary/images/OpenFrontLogo.svg" alt="Original OpenFrontIO artwork retained with attribution" width="300">
   </picture>
 </p>
 
-[OpenFront.io](https://openfront.io/) is an online real-time strategy game focused on territorial control and alliance building. Players compete to expand their territory, build structures, and form strategic alliances in various maps based on real-world geography.
+**OpenPixel** is a community-maintained playable fork based on the OpenFrontIO codebase. It focuses on territorial control, expansion, alliances, and real-time strategy across geographical maps. OpenPixel is not the official OpenFront service.
 
-This is a fork/rewrite of WarFront.io. Credit to https://github.com/WarFrontIO.
+This repository is derived from [OpenFrontIO](https://github.com/openfrontio/OpenFrontIO), itself crediting [WarFrontIO](https://github.com/WarFrontIO). Original contributors, source and asset notices remain acknowledged below.
 
 ![CI](https://github.com/openfrontio/OpenFrontIO/actions/workflows/ci.yml/badge.svg)
 [![Crowdin](https://badges.crowdin.net/openfront-mls/localized.svg)](https://crowdin.com/project/openfront-mls)
@@ -18,7 +21,7 @@ This is a fork/rewrite of WarFront.io. Credit to https://github.com/WarFrontIO.
 
 ## License
 
-OpenFront source code is licensed under the **GNU Affero General Public License v3.0**
+The upstream OpenFront source code used by OpenPixel is licensed under the **GNU Affero General Public License v3.0**
 
 Current copyright notices appear in:
 
@@ -57,8 +60,8 @@ npm install --global --ignore-scripts npm@12.1.0
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/openfrontio/OpenFrontIO.git
-   cd OpenFrontIO
+   git clone https://github.com/parsa2951388/OpenPixel.git
+   cd OpenPixel
    ```
 
 2. **Install dependencies**
@@ -121,6 +124,10 @@ To connect to production api servers:
 ```bash
 npm run dev:prod
 ```
+
+## Deployment note
+
+OpenPixel includes a Node.js game server, WebSocket workers, Nginx routing and static assets. Deploy it as the Docker web service defined by `Dockerfile`; a static-site-only deployment cannot host multiplayer game sessions. The lightweight demo deployment can run with `GAME_ENV=dev` and one worker. Production accounts, public matchmaking and platform-wide services require the corresponding upstream API infrastructure and credentials.
 
 ## 🛠️ Development Tools
 
