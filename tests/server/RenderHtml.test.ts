@@ -279,6 +279,7 @@ describe("RenderHtml environment-only render", () => {
     vi.stubEnv("GIT_COMMIT", "abc");
     vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_test_abc");
     vi.stubEnv("FARO_COLLECTOR_URL", "https://faro.example/collect/k");
+    vi.stubEnv("GAME_CREATION_RATE_MS", "60000");
   });
 
   afterEach(() => {
@@ -310,6 +311,7 @@ describe("RenderHtml environment-only render", () => {
   it.each([
     ["gitCommit"],
     ["gameEnv"],
+    ["gameCreationRateMs"],
     ["turnstileSiteKey"],
     ["jwtAudience"],
     // Environment-scoped, so the static per-version page must carry it:
@@ -355,6 +357,7 @@ describe("RenderHtml environment-only render", () => {
         "        assetManifest: {},",
         '        cdnBase: "",',
         `        gameEnv: ${JSON.stringify(ServerEnv.gameEnvName())},`,
+        "        gameCreationRateMs: 60000,",
         `        cluster: ${JSON.stringify(ServerEnv.cluster())},`,
         '        instanceLetter: "a",',
         '        turnstileSiteKey: "test-key",',
