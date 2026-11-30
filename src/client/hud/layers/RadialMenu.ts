@@ -586,7 +586,7 @@ export class RadialMenu implements Controller {
       const color = disabled
         ? this.config.disabledColor
         : (resolveColor(d.data, this.params) ?? "#333333");
-      const opacity = disabled ? 0.4 : 0.82;
+      const opacity = disabled ? 0.4 : 0.94;
 
       if (d.data.timerFraction) {
         path.attr("fill", `url(#timer-gradient-${d.data.id})`);
@@ -1284,7 +1284,7 @@ export class RadialMenu implements Controller {
         const color = disabled
           ? this.config.disabledColor
           : (resolveColor(item, this.params) ?? "#333333");
-        const opacity = disabled ? 0.4 : 0.82;
+        const opacity = disabled ? 0.4 : 0.94;
 
         // Update path appearance (skip fill for timer items — gradient handles it)
         if (!item.timerFraction) {
