@@ -70,6 +70,12 @@ describe("play-page mobile top bar", () => {
       expect(title.className).toContain("truncate");
       expect(subtitle.className).toContain("truncate");
     });
+
+    it("does not mount the upstream Steam purchase widget on the home page", () => {
+      expect(
+        el.querySelector("steam-wishlist, steam-wishlist-button"),
+      ).toBeNull();
+    });
   });
 
   describe("on CrazyGames", () => {
