@@ -28,7 +28,7 @@ export class PlayPage extends LitElement {
           class="openpixel-mobile-header lg:hidden fixed left-0 right-0 top-[var(--top-ad-height,0px)] z-40 pt-[env(safe-area-inset-top)] bg-surface border-b border-white/10"
         >
           <div
-            class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center h-14 px-2 gap-1"
+            class="grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center h-14 px-2 gap-0"
           >
             <button
               id="hamburger-btn"
@@ -56,7 +56,7 @@ export class PlayPage extends LitElement {
             </button>
 
             <div
-              class="col-start-2 flex items-center justify-center min-w-0 gap-1"
+              class="col-start-2 flex w-full min-w-0 items-center justify-center gap-1 overflow-hidden"
               role="img"
               aria-label="OpenPixel — Pixel Strategy Command"
             >
@@ -64,13 +64,13 @@ export class PlayPage extends LitElement {
                 src=${assetUrl("images/OpenPixelMark.svg")}
                 alt=""
                 aria-hidden="true"
-                class="h-[30px] w-[30px] shrink-0"
+                class="h-7 w-7 shrink-0"
               />
-              <span class="flex min-w-0 flex-col items-start leading-none">
-                <span class="whitespace-nowrap text-[11px] font-black tracking-[.06em] text-slate-50">
+              <span class="flex min-w-0 max-w-full flex-col items-start overflow-hidden leading-none">
+                <span class="max-w-full truncate text-[clamp(9px,2.8vw,11px)] font-black tracking-[.04em] text-slate-50">
                   OPEN <span class="text-amber-300">PIXEL</span>
                 </span>
-                <span class="mt-1 whitespace-nowrap text-[4px] font-bold tracking-[.16em] text-cyan-100/55">
+                <span class="mt-1 max-w-full truncate text-[clamp(3px,1vw,4px)] font-bold tracking-[.08em] text-cyan-100/55">
                   PIXEL STRATEGY COMMAND
                 </span>
               </span>
@@ -80,7 +80,7 @@ export class PlayPage extends LitElement {
                  the account affordance on every platform now — on CrazyGames
                  its "Sign in" item hands off to their SDK prompt. -->
             <div
-              class="col-start-3 justify-self-end shrink-0 flex items-center gap-0.5"
+              class="col-start-3 justify-self-end shrink-0 flex items-center gap-0"
             >
               <nav-utility-icons size="mobile"></nav-utility-icons>
               <nav-account-menu variant="mobile"></nav-account-menu>
