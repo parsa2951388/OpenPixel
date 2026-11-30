@@ -6,7 +6,6 @@ import "./JingleJamBanner";
 import "./NavAccountMenu";
 import "./NavUtilityIcons";
 import "./NewsBox";
-import "./SteamWishlist";
 import "./StreamingNow";
 
 @customElement("play-page")
@@ -29,11 +28,11 @@ export class PlayPage extends LitElement {
           class="openpixel-mobile-header lg:hidden fixed left-0 right-0 top-[var(--top-ad-height,0px)] z-40 pt-[env(safe-area-inset-top)] bg-surface border-b border-white/10"
         >
           <div
-            class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center h-14 px-2 gap-2"
+            class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center h-14 px-2 gap-1"
           >
             <button
               id="hamburger-btn"
-              class="col-start-1 justify-self-start h-10 shrink-0 aspect-[4/3] flex text-white/90 rounded-md items-center justify-center transition-colors"
+              class="col-start-1 justify-self-start h-9 w-10 shrink-0 flex text-white/90 rounded-md items-center justify-center transition-colors"
               data-i18n-aria-label="main.menu"
               aria-expanded="false"
               aria-controls="sidebar-menu"
@@ -57,7 +56,7 @@ export class PlayPage extends LitElement {
             </button>
 
             <div
-              class="col-start-2 flex items-center justify-center min-w-0 gap-1.5"
+              class="col-start-2 flex items-center justify-center min-w-0 gap-1"
               role="img"
               aria-label="OpenPixel — Pixel Strategy Command"
             >
@@ -65,13 +64,13 @@ export class PlayPage extends LitElement {
                 src=${assetUrl("images/OpenPixelMark.svg")}
                 alt=""
                 aria-hidden="true"
-                class="h-[34px] w-[34px] shrink-0"
+                class="h-[30px] w-[30px] shrink-0"
               />
               <span class="flex min-w-0 flex-col items-start leading-none">
-                <span class="whitespace-nowrap text-[13px] font-black tracking-[.08em] text-slate-50">
+                <span class="whitespace-nowrap text-[11px] font-black tracking-[.06em] text-slate-50">
                   OPEN <span class="text-amber-300">PIXEL</span>
                 </span>
-                <span class="mt-1 whitespace-nowrap text-[5px] font-bold tracking-[.19em] text-cyan-100/55">
+                <span class="mt-1 whitespace-nowrap text-[4px] font-bold tracking-[.16em] text-cyan-100/55">
                   PIXEL STRATEGY COMMAND
                 </span>
               </span>
@@ -198,11 +197,6 @@ export class PlayPage extends LitElement {
 
         <game-mode-selector></game-mode-selector>
 
-        <!-- Desktop gets the compact footer button instead. -->
-        <steam-wishlist
-          campaign="home_mobile"
-          class="block px-2 pb-4 lg:hidden"
-        ></steam-wishlist>
       </div>
     `;
   }
