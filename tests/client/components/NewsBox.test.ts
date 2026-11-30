@@ -2,6 +2,7 @@ import type { Cosmetics } from "@openfront/shared/CosmeticSchemas";
 import newsItems from "../../../resources/news.json";
 import { getNews } from "../../../src/client/Api";
 import {
+  brandNewsItems,
   filterNewsByPlatform,
   getVisibleNewsItems,
   NewsBox,
@@ -109,6 +110,40 @@ describe("NewsBox", () => {
       localStorage.setItem(DISMISSED_NEWS_KEY, JSON.stringify(allIds));
       const items = getVisibleNewsItems(allItems);
       expect(items.length).toBe(0);
+    });
+  });
+
+  describe("brandNewsItems", () => {
+    it("replaces cached upstream tutorial copy and removes its external video link", () => {
+      const items = brandNewsItems([
+        {
+          id: "tutorial-2026",
+          title: "New Player Tutorial",
+          description: "Learn the basics of OpenFront in this video guide",
+          url: "https://www.youtube.com/watch?v=EN2oOog3pSs",
+          type: "tutorial",
+        },
+        {
+          id: "patch-notes",
+          title: "OpenPixel patch notes",
+          description: "A regular update",
+          type: "announcement",
+        },
+      ]);
+
+      expect(items[0]).toMatchObject({
+        id: "tutorial-2026",
+        title: "OpenPixel Tutorial",
+        descriptionTranslationKey: "news_box.openpixel_tutorial_desc",
+        url: null,
+        type: "tutorial",
+      });
+      expect(items[0].description).toBeUndefined();
+      expect(items[1]).toMatchObject({
+        id: "patch-notes",
+        title: "OpenPixel patch notes",
+        url: undefined,
+      });
     });
   });
 

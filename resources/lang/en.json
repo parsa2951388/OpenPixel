@@ -2500,6 +2500,7 @@
     "firefox_warning": "OpenPixel doesn't perform well with [Firefox-based browsers](https://simple.wikipedia.org/wiki/Web_browsers_based_on_Firefox). We recommend you to use a [Chromium-based browser](https://en.wikipedia.org/wiki/Chromium_(web_browser)#Browsers_based_on_Chromium) for best performance.",
     "go_to_item": "Go to item {num}",
     "news": "NEWS",
+    "openpixel_tutorial_desc": "Learn the basics of OpenPixel in a short guided match. Start the in-game tutorial to practise spawning, expanding and managing your army.",
     "tournament": "TOURNAMENT",
     "tutorial": "TUTORIAL",
     "warning": "WARNING"

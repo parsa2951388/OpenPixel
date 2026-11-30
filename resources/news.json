@@ -22,9 +22,9 @@
   },
   {
     "id": "tutorial-2026",
-    "title": "New Player Tutorial",
-    "description": "Learn the basics of OpenFront in this video guide",
-    "url": "https://www.youtube.com/watch?v=EN2oOog3pSs",
+    "title": "OpenPixel Tutorial",
+    "descriptionTranslationKey": "news_box.openpixel_tutorial_desc",
+    "url": null,
     "type": "tutorial"
   }
 ]

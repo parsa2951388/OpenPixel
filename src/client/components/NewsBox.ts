@@ -66,6 +66,27 @@ export function getVisibleNewsItems(items: NewsItem[]): NewsItem[] {
   return items.filter((item) => !dismissed.has(item.id));
 }
 
+
+const UPSTREAM_TUTORIAL_NEWS_ID = "tutorial-2026";
+
+/**
+ * Keep the legacy tutorial news slot, but never show its upstream OpenFront
+ * copy or link. The API may still serve a cached copy after this client ships.
+ */
+export function brandNewsItems(items: NewsItem[]): NewsItem[] {
+  return items.map((item) =>
+    item.id === UPSTREAM_TUTORIAL_NEWS_ID
+      ? {
+          ...item,
+          title: "OpenPixel Tutorial",
+          description: undefined,
+          descriptionTranslationKey: "news_box.openpixel_tutorial_desc",
+          url: null,
+        }
+      : item,
+  );
+}
+
 export function filterNewsByPlatform(
   items: NewsItem[],
   platform: ClientPlatform,
@@ -280,7 +301,10 @@ export class NewsBox extends LitElement {
       ]);
       if (!this.isConnected) return;
       this.renderMarkdown = renderMarkdown;
-      const platformItems = filterNewsByPlatform(news, clientPlatform());
+      const platformItems = filterNewsByPlatform(
+        brandNewsItems(news),
+        clientPlatform(),
+      );
       // Added to, never replaced: a refetch that fails gets the bundled news,
       // which announces nothing, and must not take a running sale's banner
       // away. A sale that has ended drops out through runningSales.
