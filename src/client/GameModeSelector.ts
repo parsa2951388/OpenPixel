@@ -3,7 +3,6 @@ import { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { PublicGameInfo, PublicGames } from "@openfront/shared/WireSchemas";
 import { html, LitElement, nothing, type TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { GameEnv } from "@openfront/shared/configuration/Env";
 import { ClientEnv } from "src/client/ClientEnv";
 import { showUnderDevelopment } from "./UnderDevelopment";
 import { getDesktopSessionState } from "./Auth";
@@ -25,7 +24,9 @@ import {
   type DesktopUpdateState,
 } from "./DesktopShell";
 import { gamePortal } from "./GamePortal";
+import type { HostLobbyModal } from "./HostLobbyModal";
 import { showInGameAlert } from "./InGameModal";
+import type { JoinLobbyModal } from "./JoinLobbyModal";
 import { whenModalLoaded } from "./LazyModals";
 import { PublicLobbySocket } from "./LobbySocket";
 import type { JoinLobbyEvent } from "./Main";
@@ -52,14 +53,6 @@ import {
   translateText,
 } from "./Utils";
 import { isReplayShellHost } from "./VersionedReplay";
-
-function isStandaloneDevDemo(): boolean {
-  try {
-    return ClientEnv.env() === GameEnv.Dev;
-  } catch {
-    return false;
-  }
-}
 
 const PRIMARY_ACTION = "openpixel-action-primary";
 const SECONDARY_ACTION = "openpixel-action-secondary";
@@ -585,15 +578,9 @@ export class GameModeSelector extends LitElement {
   }
 
   private openLobbyFeed(refreshList = false) {
-    // This hosted build is intentionally solo-first. Do not keep a socket and
-    // retry loop alive for a public-lobby API that is not deployed.
-    if (isStandaloneDevDemo()) {
-      this.feedWanted = false;
-      this.feedGaveUp = false;
-      this.lobbies = null;
-      this.lobbySocket.stop();
-      return;
-    }
+    // Public multiplayer is enabled in the OpenPixel deployment. Keep the
+    // server-list socket alive in dev and production alike; lack of a lobby
+    // API should surface as a retryable connection state, not a feature gate.
     this.feedWanted = true;
     this.feedGaveUp = false;
     if (lobbyFeedSuspended(this.desktopSessionState)) {
@@ -615,7 +602,6 @@ export class GameModeSelector extends LitElement {
    */
   private offlineForLobbies(): boolean {
     return (
-      isStandaloneDevDemo() ||
       lobbyFeedSuspended(this.desktopSessionState) ||
       this.backendOutage ||
       this.feedGaveUp
@@ -623,19 +609,15 @@ export class GameModeSelector extends LitElement {
   }
 
   private renderLobbiesUnavailable() {
-    const standaloneSoloBuild = isStandaloneDevDemo();
-    // A standalone build has no public-lobby API; a retry would only repeat a
-    // request to an intentionally absent service.
-    const canRetry =
-      !standaloneSoloBuild &&
-      !lobbyFeedSuspended(this.desktopSessionState);
-    const message = standaloneSoloBuild
-      ? "mode_selector.multiplayer_under_development"
-      : !canRetry
-        ? "mode_selector.offline_lobbies"
-        : this.backendOutage
-          ? "mode_selector.servers_unreachable"
-          : "mode_selector.lobbies_unreachable";
+    // The lobby feed is served by its own socket. GAME_ENV=dev is not a
+    // reason to disable it; only a genuinely suspended desktop session
+    // should suppress retry controls.
+    const canRetry = !lobbyFeedSuspended(this.desktopSessionState);
+    const message = !canRetry
+      ? "mode_selector.offline_lobbies"
+      : this.backendOutage
+        ? "mode_selector.servers_unreachable"
+        : "mode_selector.lobbies_unreachable";
     return html`<div
       class="openpixel-lobbies-unavailable flex flex-col items-center justify-center gap-3 h-44 sm:h-full rounded-xl bg-surface/60 px-6 text-center text-sm font-medium text-white/60"
     >
@@ -875,7 +857,8 @@ export class GameModeSelector extends LitElement {
 
   private openDetailedView = () => {
     if (this.inLobby) return;
-    showUnderDevelopment("multiplayer");
+    if (!this.validateUsername()) return;
+    window.showPage?.("page-detailed-view");
   };
 
   private openSinglePlayerModal = () => {
@@ -898,12 +881,22 @@ export class GameModeSelector extends LitElement {
 
   private openHostLobby = () => {
     if (this.inLobby) return;
-    showUnderDevelopment("multiplayer");
+    if (this.blockedFromApiAction()) return;
+    if (!this.validateUsername()) return;
+    whenModalLoaded("host-lobby-modal", () => {
+      if (this.inLobby) return;
+      (document.querySelector("host-lobby-modal") as HostLobbyModal)?.open();
+    });
   };
 
   private openJoinLobby = () => {
     if (this.inLobby) return;
-    showUnderDevelopment("multiplayer");
+    if (this.blockedFromApiAction()) return;
+    if (!this.validateUsername()) return;
+    whenModalLoaded("join-lobby-modal", () => {
+      if (this.inLobby) return;
+      (document.querySelector("join-lobby-modal") as JoinLobbyModal)?.open();
+    });
   };
 
   // Number of open hosted lobbies waiting in the browser; shown as a chip

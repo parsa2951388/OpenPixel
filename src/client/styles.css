@@ -1363,3 +1363,33 @@ game-mode-selector {
   .openpixel-theatre__online-dot { animation: none !important; }
   .openpixel-action-card, .openpixel-action-card * { transition-duration: 0ms !important; }
 }
+
+
+/* Mobile GPU budget: keep the OpenPixel home screen crisp without stacking
+   several backdrop-filter layers over the animated map and lobby cards. */
+@media (max-width: 640px) {
+  .openpixel-mobile-header {
+    background: rgba(5, 20, 30, .98) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .openpixel-theatre__status,
+  .openpixel-action-card,
+  .openpixel-upcoming-button {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .openpixel-theatre__map svg {
+    filter: none !important;
+  }
+  .openpixel-theatre {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+  }
+  .openpixel-action-card {
+    box-shadow: inset 0 1px rgba(255,255,255,.035), 0 4px 12px rgba(0,0,0,.12);
+    transition-duration: 120ms;
+  }
+  .openpixel-upcoming-button {
+    background: rgba(15, 39, 51, .96) !important;
+  }
+}

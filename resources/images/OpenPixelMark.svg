@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 88" role="img" aria-labelledby="openpixel-mark-title openpixel-mark-desc" shape-rendering="crispEdges">
+  <title id="openpixel-mark-title">OpenPixel shield</title>
+  <desc id="openpixel-mark-desc">A turquoise pixel shield with a gold pixel P</desc>
+  <path d="M16 5h40v6h8v43h-6v10h-8v10H42v7H30v-7H22V74h-8V64H8V54H8V11h8z"
+        fill="#0b1c2a" stroke="#65d9d3" stroke-width="3"/>
+  <path d="M20 13h32v5h6v34h-6v9h-8v8H28v-8h-8v-9h-6V18h6z"
+        fill="#0e2d38" stroke="#e9c17b" stroke-width="1.5"/>
+  <g fill="#f1c47d">
+    <rect x="25" y="25" width="7" height="38"/>
+    <rect x="32" y="25" width="17" height="7"/>
+    <rect x="49" y="32" width="6" height="8"/>
+    <rect x="32" y="40" width="18" height="7"/>
+    <rect x="43" y="47" width="7" height="8"/>
+  </g>
+  <g fill="#72e6dd">
+    <rect x="17" y="18" width="5" height="5"/>
+    <rect x="50" y="18" width="5" height="5"/>
+    <rect x="14" y="54" width="5" height="5"/>
+    <rect x="53" y="54" width="5" height="5"/>
+    <rect x="32" y="69" width="7" height="4"/>
+  </g>
+  <rect x="33" y="12" width="6" height="3" fill="#b9fff0"/>
+</svg>

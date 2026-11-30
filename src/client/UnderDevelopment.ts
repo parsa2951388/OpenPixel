@@ -6,8 +6,7 @@ export type UnderDevelopmentFeature =
   | "inventory"
   | "clans"
   | "ranked"
-  | "leaderboard"
-  | "multiplayer";
+  | "leaderboard";
 
 const PAGE_FEATURES: Readonly<Record<string, UnderDevelopmentFeature>> = {
   "page-account": "authentication",
@@ -18,7 +17,6 @@ const PAGE_FEATURES: Readonly<Record<string, UnderDevelopmentFeature>> = {
   "page-clans": "clans",
   "page-ranked": "ranked",
   "page-leaderboard": "leaderboard",
-  "page-detailed-view": "multiplayer",
 };
 
 export function underDevelopmentFeatureForPage(
