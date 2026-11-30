@@ -148,6 +148,18 @@ export class ServerEnv {
     return 100;
   }
   static gameCreationRate(): number {
+    // Deployments may tune the public lobby countdown without changing
+    // GAME_ENV (which controls other environment-specific behavior).
+    const configured = process.env.GAME_CREATION_RATE_MS;
+    if (configured !== undefined && configured.trim() !== "") {
+      const rate = Number(configured);
+      if (!Number.isSafeInteger(rate) || rate < 1_000 || rate > 600_000) {
+        throw new Error(
+          "GAME_CREATION_RATE_MS must be an integer from 1000 to 600000",
+        );
+      }
+      return rate;
+    }
     return ServerEnv.gameEnv === GameEnv.Dev ? 5 * 1000 : 2 * 60 * 1000;
   }
   static workerIndex(gameID: GameID): number {
