@@ -233,10 +233,6 @@
         "--background-image-url",
         `url("<%- backgroundImageUrl %>")`,
       );
-      document.documentElement.style.setProperty(
-        "--mobile-logo-image-url",
-        `url("<%- mobileLogoImageUrl %>")`,
-      );
     </script>
 
     <script>
@@ -379,10 +375,6 @@
         const day = now.getDate();
         if ((month === 9 && day >= 25) || (month === 10 && day === 1)) {
           document.body.dataset.halloweenSeason = "";
-          document.documentElement.style.setProperty(
-            "--desktop-logo-image-url",
-            `url("<%- desktopLogoImageUrl %>")`,
-          );
           if (localStorage.getItem("settings.halloweenTheme") !== "false") {
             document.body.classList.add("halloween-theme");
           }
@@ -397,14 +389,6 @@
           background-image: var(--background-image-url);
           background-position: center top;
         "
-      ></div>
-      <div
-        class="absolute inset-0 bg-center bg-no-repeat bg-contain hidden lg:block"
-        style="background-image: var(--desktop-logo-image-url); opacity: 0.5"
-      ></div>
-      <div
-        class="absolute inset-0 bg-center bg-no-repeat bg-contain lg:hidden"
-        style="background-image: var(--mobile-logo-image-url); opacity: 0.5"
       ></div>
     </div>
 
