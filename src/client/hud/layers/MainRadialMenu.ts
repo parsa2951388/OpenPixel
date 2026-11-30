@@ -61,14 +61,33 @@ export class MainRadialMenu implements Controller {
     private playerPanel: PlayerPanel,
   ) {
     const menuConfig: RadialMenuConfig = {
+      // Larger touch targets and a tighter SVG viewport keep the wheel usable
+      // on phones without changing any of the game's action handlers.
+      menuSize: 220,
+      submenuScale: 1.32,
+      centerButtonSize: 34,
+      iconSize: 28,
+      centerIconSize: 38,
+      mainMenuInnerRadius: 42,
+      menuTransitionDuration: 180,
       centerButtonIcon: swordIcon,
       tooltipStyle: `
+        .radial-tooltip {
+          background: rgba(12, 35, 57, 0.98);
+          border: 1px solid rgba(167, 197, 216, 0.28);
+          border-radius: 10px;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+        }
+        .radial-tooltip .title {
+          color: #f3f7fa;
+        }
         .radial-tooltip .cost {
           margin-top: 4px;
-          color: ${COLORS.tooltip.cost};
+          color: #f1c66f;
+          font-weight: 800;
         }
         .radial-tooltip .count {
-          color: ${COLORS.tooltip.count};
+          color: #c4d2df;
         }
       `,
     };
