@@ -10,7 +10,7 @@ function stageBody(dockerfile: string, expectedHeader: string): string {
     .find((block) => block.split(/\r?\n/, 1)[0]?.trim() === expectedHeader);
 
   if (!stage) {
-    throw new Error(\`Dockerfile stage not found: FROM \${expectedHeader}\`);
+    throw new Error("Dockerfile stage not found: FROM " + expectedHeader);
   }
 
   return stage.slice(stage.indexOf("\n") + 1);
