@@ -155,6 +155,27 @@ describe("ServerEnv.jwtIssuer", () => {
   });
 });
 
+describe("ServerEnv.gameCreationRate", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  test("honours a deployment-specific lobby countdown", () => {
+    vi.stubEnv("GAME_CREATION_RATE_MS", "60000");
+    expect(ServerEnv.gameCreationRate()).toBe(60_000);
+  });
+
+  test.each(["abc", "999", "600001", "60000.5"])(
+    "rejects an invalid GAME_CREATION_RATE_MS value %j",
+    (value) => {
+      vi.stubEnv("GAME_CREATION_RATE_MS", value);
+      expect(() => ServerEnv.gameCreationRate()).toThrow(
+        /GAME_CREATION_RATE_MS must be an integer/,
+      );
+    },
+  );
+});
+
 describe("ServerEnv.allowedFlares", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
