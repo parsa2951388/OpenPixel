@@ -1393,3 +1393,11 @@ game-mode-selector {
     background: rgba(15, 39, 51, .96) !important;
   }
 }
+
+
+/* Keep the map texture, but remove the oversized transparent logo watermark
+   from behind the homepage content on both mobile and desktop. */
+#hex-grid > div:nth-of-type(2),
+#hex-grid > div:nth-of-type(3) {
+  display: none !important;
+}
