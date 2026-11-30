@@ -46,7 +46,8 @@ const CHECKIN_JITTER_MS = 1_000;
 const MATCH_START_DEADLINE_MS = 15_000;
 
 const MatchmakingAssignmentSchema = z.object({
-  // Flat list of matched players' publicIds.
+  // Flat list of matched identities: account publicIds in production and
+  // persistent UUIDs for the OpenPixel guest-only dev preview.
   players: z.array(z.string()),
   // The matcher's team split ([[a],[b]] for 1v1). Optional for tolerance,
   // but the current API always sends it.

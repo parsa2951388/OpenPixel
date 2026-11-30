@@ -500,3 +500,49 @@ describe("GameServer.joinClient — active game reconnection", () => {
     expect(game.wasAdmitted(pid)).toBe(false);
   });
 });
+
+
+describe("GameServer guest matchmaking allowlist", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("allows a guest only when its persistent UUID was assigned in dev", () => {
+    vi.spyOn(ServerEnv, "env").mockReturnValue(GameEnv.Dev);
+    const assigned = "f1a9f7a3-4f2e-4e51-8a11-8be8a4d5a110";
+    const game = makeGame({ config: { allowedPublicIds: [assigned] } });
+    const matchedGuest = makeClient({ persistentID: assigned });
+    const otherGuest = makeClient({
+      persistentID: "8a4a8f3e-4e3a-41f2-b778-8e17a1bc34f7",
+    });
+
+    expect(game.joinClient(matchedGuest)).toBe("joined");
+    expect(game.joinClient(otherGuest)).toBe("not_allowlisted");
+  });
+
+  it("does not treat a guest persistent UUID as an account publicId in prod", () => {
+    vi.spyOn(ServerEnv, "env").mockReturnValue(GameEnv.Prod);
+    const assigned = "f1a9f7a3-4f2e-4e51-8a11-8be8a4d5a110";
+    const game = makeGame({ config: { allowedPublicIds: [assigned] } });
+
+    expect(game.joinClient(makeClient({ persistentID: assigned }))).toBe(
+      "not_allowlisted",
+    );
+  });
+
+  it("continues to admit a production account by publicId", () => {
+    vi.spyOn(ServerEnv, "env").mockReturnValue(GameEnv.Prod);
+    const game = makeGame({
+      config: { allowedPublicIds: ["public-account-42"] },
+    });
+
+    expect(
+      game.joinClient(
+        makeClient({
+          persistentID: "account-persistent-id",
+          publicId: "public-account-42",
+        }),
+      ),
+    ).toBe("joined");
+  });
+});

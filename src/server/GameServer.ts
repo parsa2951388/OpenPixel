@@ -1297,7 +1297,13 @@ export class GameServer {
     const allowed = this.gameConfig.allowedPublicIds;
     if (allowed === undefined || allowed.length === 0) return true;
     if (isAdminRole(client.role)) return true;
-    return client.publicId !== undefined && allowed.includes(client.publicId);
+    // The preview API's guest queue has no account publicId. In dev only,
+    // the same allowlist carries the persistent UUIDs returned by the
+    // matchmaking service. Never accept persistent IDs as public IDs in prod.
+    const identity =
+      client.publicId ??
+      (ServerEnv.env() === GameEnv.Dev ? client.persistentID : undefined);
+    return identity !== undefined && allowed.includes(identity);
   }
 
   // Trusted-only lobbies (GameConfig.trusted) admit only accounts the API

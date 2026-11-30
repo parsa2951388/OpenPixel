@@ -6,7 +6,7 @@ on:
       - checks_requested
   pull_request:
   push:
-    branches: [main, openpixel/deploy-ready, openpixel/version-2-recovery]
+    branches: [main, openpixel/deploy-ready, openpixel/version-2-recovery, openpixel/multiplayer-api]
 
 permissions: {}
 
