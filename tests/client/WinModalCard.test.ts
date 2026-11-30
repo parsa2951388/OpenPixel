@@ -987,7 +987,6 @@ describe("WinModal: signed in is the session, not the profile read", () => {
   });
 });
 
-
 describe("OpenPixel post-game promotion branding", () => {
   beforeEach(() => {
     localStorage.setItem("gamesPlayed", "10");
@@ -1002,7 +1001,9 @@ describe("OpenPixel post-game promotion branding", () => {
     for (const rand of [0, 0.2, 0.4, 0.6, 0.8, 0.99]) {
       document.body.innerHTML = "";
       const modal = await renderModal({ endCardMode: "none", rand });
-      expect(modal.querySelector('[data-win-promo="steam"], steam-wishlist')).toBeNull();
+      expect(
+        modal.querySelector('[data-win-promo="steam"], steam-wishlist'),
+      ).toBeNull();
     }
   });
 });
