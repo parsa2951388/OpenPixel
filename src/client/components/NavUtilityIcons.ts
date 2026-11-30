@@ -159,12 +159,16 @@ export class NavUtilityIcons extends LitElement {
   };
 
   private buttonClass(): string {
-    const box = this.size === "mobile" ? "w-8 h-8" : "w-10 h-10";
+    const box = this.size === "mobile" ? "w-7 h-7" : "w-10 h-10";
     return (
       `nav-menu-item flex items-center justify-center ${box} rounded-full ` +
       "text-white/70 hover:text-malibu-blue cursor-pointer transition-colors " +
       "[&.active]:text-malibu-blue"
     );
+  }
+
+  private iconSizeClass(): string {
+    return this.size === "mobile" ? "w-5 h-5" : "w-6 h-6";
   }
 
   private handleQuit = () => {
@@ -207,7 +211,7 @@ export class NavUtilityIcons extends LitElement {
           stroke-width="1.8"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="w-6 h-6 pointer-events-none"
+          class="${this.iconSizeClass()} pointer-events-none"
           aria-hidden="true"
         >
           <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
@@ -386,7 +390,7 @@ export class NavUtilityIcons extends LitElement {
               stroke-width="1.8"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="w-6 h-6 pointer-events-none"
+              class="${this.iconSizeClass()} pointer-events-none"
               aria-hidden="true"
             >
               <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -417,7 +421,7 @@ export class NavUtilityIcons extends LitElement {
               stroke-width="1.8"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="w-6 h-6 pointer-events-none"
+              class="${this.iconSizeClass()} pointer-events-none"
               aria-hidden="true"
             >
               <circle cx="12" cy="12" r="9" />
@@ -447,7 +451,7 @@ export class NavUtilityIcons extends LitElement {
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="w-6 h-6 pointer-events-none"
+            class="${this.iconSizeClass()} pointer-events-none"
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="3" />

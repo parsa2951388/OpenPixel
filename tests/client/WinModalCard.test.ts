@@ -986,3 +986,27 @@ describe("WinModal: signed in is the session, not the profile read", () => {
     expect(modal.signedIn).toBe(true);
   });
 });
+
+describe("OpenPixel post-game promotion branding", () => {
+  beforeEach(() => {
+    localStorage.setItem("gamesPlayed", "10");
+  });
+
+  afterEach(() => {
+    document.body.innerHTML = "";
+    localStorage.removeItem("gamesPlayed");
+  });
+
+  it(
+    "never renders the upstream OpenFront Steam purchase card",
+    async () => {
+      for (const rand of [0, 0.2, 0.4, 0.6, 0.8, 0.99]) {
+        document.body.innerHTML = "";
+        const modal = await renderModal({ endCardMode: "none", rand });
+        expect(
+          modal.querySelector('[data-win-promo="steam"], steam-wishlist'),
+        ).toBeNull();
+      }
+    },
+  );
+});

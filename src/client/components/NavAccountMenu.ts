@@ -870,15 +870,15 @@ export class NavAccountMenu extends LitElement {
         aria-haspopup="menu"
         aria-expanded=${this.menuOpen ? "true" : "false"}
         @click=${this.handleTriggerClick}
-        class="nav-menu-item h-9 flex items-center justify-center gap-0.5 pl-0.5 pr-1 rounded-full text-white/90 cursor-pointer transition-colors"
+        class="nav-menu-item h-8 flex items-center justify-center gap-0.5 pl-0.5 pr-1 rounded-full text-white/90 cursor-pointer transition-colors"
         data-page="page-account"
         aria-label=${this.triggerLabel()}
         data-i18n-title="main.account"
       >
-        <span class="relative flex items-center justify-center w-7 h-7">
+        <span class="relative flex items-center justify-center w-6 h-6">
           ${this.renderIdentityIcons({
             ids: false,
-            iconClass: "w-6 h-6",
+            iconClass: "w-5 h-5",
             badgeClass: "absolute -bottom-0.5 -right-0.5",
           })}
           ${this.renderLevel("mobile")} ${this.renderXpBar("mobile")}

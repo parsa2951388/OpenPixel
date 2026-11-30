@@ -119,12 +119,6 @@ export async function renderHtmlContent(
       assetManifest,
       cdnBase,
     ),
-    desktopLogoImageUrl: buildAssetUrl(
-      "images/OpenPixelLogo.svg",
-      assetManifest,
-      cdnBase,
-    ),
-    mobileLogoImageUrl: buildAssetUrl("images/OpenPixelIcon.svg", assetManifest, cdnBase),
   });
 }
 
