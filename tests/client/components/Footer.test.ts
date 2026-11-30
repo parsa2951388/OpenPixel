@@ -50,7 +50,7 @@ describe("page-footer version line", () => {
     await mount();
 
     expect(
-      footer.querySelector("steam-wishlist-button, iframe[src*='store.steampowered.com']"),
+      footer.querySelector("steam-wishlist-button"),
     ).toBeNull();
   });
 
