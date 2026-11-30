@@ -245,7 +245,7 @@ export class ClientEnv {
     return ClientEnv.get().apiOrigin;
   }
   static allowGuestMatchmaking(): boolean {
-    return ClientEnv.get().allowGuestMatchmaking;
+    return ClientEnv.get().allowGuestMatchmaking ?? false;
   }
   static instanceId(): string {
     return ClientEnv.get().instanceId;
@@ -683,7 +683,7 @@ export interface ClientEnvValues {
   turnstileSiteKey: string;
   jwtAudience: string;
   apiOrigin?: string;
-  allowGuestMatchmaking: boolean;
+  allowGuestMatchmaking?: boolean;
   // Optional: absent when the deployment carries no Stripe key (dev, desktop
   // shells). Environment-scoped like turnstileSiteKey, so a static page
   // carries it too.

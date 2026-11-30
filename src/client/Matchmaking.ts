@@ -10,7 +10,7 @@ import { customElement, state } from "lit/decorators.js";
 import { ClientEnv } from "src/client/ClientEnv";
 import { responseHasLinkedIdentity } from "./AccountIdentity";
 import { getUserMe, invalidateUserMe } from "./Api";
-import { getPlayToken } from "./Auth";
+import { getPersistentID, getPlayToken } from "./Auth";
 import { BaseModal } from "./components/BaseModal";
 import "./components/Difficulties";
 import { GameStartAlertController } from "./components/GameStartAlertController";
@@ -44,7 +44,6 @@ export class MatchmakingModal extends BaseModal {
   private watchdogTimeout: ReturnType<typeof setTimeout> | null = null;
   private statusPollInterval: ReturnType<typeof setInterval> | null = null;
   private playerToken: string | null = null;
-  private playerSite: string | null = null;
   private reconnectAttempts = 0;
   private intentionalClose = false;
   private leaveLobbyOnClose = true;
@@ -390,6 +389,7 @@ export class MatchmakingModal extends BaseModal {
   private async connect() {
     // Pending timers from a previous socket must not fire on this one.
     this.clearWatchdog();
+    this.clearStatusPolling();
     if (this.connectTimeout) {
       clearTimeout(this.connectTimeout);
       this.connectTimeout = null;
@@ -453,47 +453,55 @@ export class MatchmakingModal extends BaseModal {
         // otherwise the "searching" message will be shown immediately.
         // Also wait so people who back out immediately aren't added
         // to the matchmaking queue.
-        const jwt = await getPlayToken();
-        if (this.socket !== socket || socket.readyState !== WebSocket.OPEN) {
-          return;
+        try {
+          const jwt = await getPlayToken();
+          const playerId = getPersistentID();
+          if (this.socket !== socket || socket.readyState !== WebSocket.OPEN) {
+            return;
+          }
+          const message: MatchmakingJoin = {
+            type: "join",
+            jwt,
+            ...(this.selectedClanTag === null
+              ? {}
+              : { clanTag: this.selectedClanTag }),
+          };
+          this.playerToken = playerId;
+          const enqueueResponse = await fetch(
+            ClientEnv.jwtIssuer() + "/matchmaking/enqueue",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                playerId,
+                mode: this.mode,
+                ...(site === undefined ? {} : { site }),
+                ...(this.selectedClanTag === null
+                  ? {}
+                  : { clanTag: this.selectedClanTag }),
+              }),
+              signal: AbortSignal.timeout(8000),
+            },
+          );
+          if (!enqueueResponse.ok) {
+            throw new Error("Matchmaking queue rejected: " + enqueueResponse.status);
+          }
+          const queued = await enqueueResponse.json();
+          if (this.socket !== socket || socket.readyState !== WebSocket.OPEN) {
+            return;
+          }
+          socket.send(JSON.stringify(message));
+          this.connected = true;
+          this.handleMatchmakingMessage(queued);
+          this.startStatusPolling(socket, playerId, site);
+          this.requestUpdate();
+        } catch (error) {
+          console.error("[Matchmaking] could not join OpenPixel queue", error);
+          this.connected = false;
+          this.intentionalClose = true;
+          this.socket?.close();
+          this.showMatchmakingError("matchmaking_modal.rejected");
         }
-        const message: MatchmakingJoin = {
-          type: "join",
-          jwt,
-          ...(this.selectedClanTag === null
-            ? {}
-            : { clanTag: this.selectedClanTag }),
-        };
-        this.playerToken = jwt;
-        this.playerSite = site ?? null;
-        const enqueueResponse = await fetch(
-          ClientEnv.jwtIssuer() + "/matchmaking/enqueue",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              playerId: jwt,
-              mode: this.mode,
-              ...(site === undefined ? {} : { site }),
-              ...(this.selectedClanTag === null
-                ? {}
-                : { clanTag: this.selectedClanTag }),
-            }),
-            signal: AbortSignal.timeout(8000),
-          },
-        );
-        if (!enqueueResponse.ok) {
-          throw new Error("Matchmaking queue rejected: " + enqueueResponse.status);
-        }
-        const queued = await enqueueResponse.json();
-        if (this.socket !== socket || socket.readyState !== WebSocket.OPEN) {
-          return;
-        }
-        socket.send(JSON.stringify(message));
-        this.connected = true;
-        this.handleMatchmakingMessage(queued);
-        this.startStatusPolling(socket, jwt, site);
-        this.requestUpdate();
       }, 2000);
     };
     this.socket.onmessage = (event) => {
@@ -698,7 +706,6 @@ export class MatchmakingModal extends BaseModal {
     this.clearWatchdog();
     this.clearStatusPolling();
     const queuedPlayerId = this.playerToken;
-    const queuedSite = this.playerSite;
     if (queuedPlayerId && canceledLobbyId === null) {
       void fetch(ClientEnv.jwtIssuer() + "/matchmaking/leave", {
         method: "POST",
@@ -707,7 +714,6 @@ export class MatchmakingModal extends BaseModal {
       }).catch(() => undefined);
     }
     this.playerToken = null;
-    this.playerSite = null;
     if (this.connectTimeout) {
       clearTimeout(this.connectTimeout);
       this.connectTimeout = null;

@@ -50,7 +50,7 @@ export class ServerEnv {
   }
   static apiOrigin(): string | undefined {
     const value = process.env.OPENPIXEL_API_ORIGIN;
-    return value ? value.replace(/\\/+$/, "") : undefined;
+    return value ? value.replace(/\/+$/, "") : undefined;
   }
   static gameEnvName(): string {
     switch (ServerEnv.gameEnv) {
