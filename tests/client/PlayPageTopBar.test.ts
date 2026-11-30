@@ -59,7 +59,9 @@ describe("play-page mobile top bar", () => {
       expect(rightSlot()).toEqual(["nav-utility-icons", "nav-account-menu"]);
     });
 
-    it("constrains the centered wordmark so it cannot collide with utility icons", () => {
+    it(
+      "constrains the centered wordmark so it cannot collide with utility icons",
+      () => {
       const brand = el.querySelector(
         '[role="img"][aria-label="OpenPixel — Pixel Strategy Command"]',
       )!;
@@ -68,8 +70,9 @@ describe("play-page mobile top bar", () => {
       expect(brand.className).toContain("min-w-0");
       expect(brand.className).toContain("overflow-hidden");
       expect(title.className).toContain("truncate");
-      expect(subtitle.className).toContain("truncate");
-    });
+        expect(subtitle.className).toContain("truncate");
+      },
+    );
 
     it("does not mount the upstream Steam purchase widget on the home page", () => {
       expect(
