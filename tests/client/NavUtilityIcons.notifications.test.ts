@@ -6,6 +6,7 @@ const { closeMobileSidebar, markVersionSeen, notificationState } = vi.hoisted(
     markVersionSeen: vi.fn(),
     notificationState: {
       hasNewVersion: true,
+      helpDot: false,
       requests: [
         {
           publicId: "friend.1234",
@@ -41,7 +42,7 @@ vi.mock("../../src/client/components/NavNotificationsController", () => ({
     onStoreClick = vi.fn();
     showBellDot = () =>
       notificationState.hasNewVersion || notificationState.requests.length > 0;
-    showHelpDot = () => false;
+    showHelpDot = () => notificationState.helpDot;
   },
 }));
 
@@ -73,6 +74,7 @@ describe("nav notification menu", () => {
     document.body.innerHTML = "";
     history.replaceState(null, "", window.location.pathname);
     notificationState.hasNewVersion = true;
+    notificationState.helpDot = false;
     notificationState.requests = [
       {
         publicId: "friend.1234",
@@ -85,6 +87,23 @@ describe("nav notification menu", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.clearAllMocks();
+  });
+
+  it("keeps the help notification marker inside the compact mobile button", async () => {
+    notificationState.helpDot = true;
+    const element = await mount();
+    element.setAttribute("size", "mobile");
+    await element.updateComplete;
+
+    const helpButton = element.querySelector<HTMLButtonElement>(
+      '[data-page="page-help"]',
+    )!;
+    const dots = helpButton.parentElement!.querySelectorAll("span");
+
+    expect(helpButton.className).toContain("w-8 h-8");
+    expect(dots).toHaveLength(2);
+    expect(dots[0].className).toContain("top-1 right-1 w-1.5 h-1.5");
+    expect(dots[1].className).toContain("top-1 right-1 w-1.5 h-1.5");
   });
 
   it("turns the bell into an accessible menu trigger instead of a News link", async () => {
