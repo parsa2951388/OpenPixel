@@ -42,6 +42,16 @@ export class ServerEnv {
   static soloOnly(): boolean {
     return process.env.OPENPIXEL_SOLO_ONLY === "true";
   }
+  static matchmakingEnabled(): boolean {
+    return process.env.OPENPIXEL_MATCHMAKING_ENABLED === "true";
+  }
+  static allowGuestMatchmaking(): boolean {
+    return process.env.OPENPIXEL_ALLOW_GUEST_MATCHMAKING === "true";
+  }
+  static apiOrigin(): string | undefined {
+    const value = process.env.OPENPIXEL_API_ORIGIN;
+    return value ? value.replace(/\\/+$/, "") : undefined;
+  }
   static gameEnvName(): string {
     switch (ServerEnv.gameEnv) {
       case GameEnv.Dev:
@@ -116,6 +126,8 @@ export class ServerEnv {
     return process.env.CDN_BASE ?? "";
   }
   static jwtIssuer(): string {
+    const configured = ServerEnv.apiOrigin();
+    if (configured !== undefined) return configured;
     const audience = ServerEnv.jwtAudience();
     return audience === "localhost"
       ? "http://localhost:8787"

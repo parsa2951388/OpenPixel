@@ -311,10 +311,10 @@ export async function startWorker() {
   const lobbyService = new WorkerLobbyService(server, wss, gm, log);
   const singleplayerPresence = new SingleplayerPresence();
 
-  // Ranked matchmaking is an API-backed service. A standalone Dev server
-  // has no API deployment to poll; keep its local lobbies available without
-  // repeatedly connecting to localhost:8787.
-  if (ServerEnv.env() !== GameEnv.Dev) {
+  // A standalone Dev server has no API by default. OpenPixel can explicitly
+  // enable its own API-backed guest matchmaking without changing GAME_ENV,
+  // which keeps UUID guest tokens accepted by the dev-only verifier.
+  if (ServerEnv.env() !== GameEnv.Dev || ServerEnv.matchmakingEnabled()) {
     setTimeout(
       () => {
         // The ranked loop follows the deployment-active flag the master pushes

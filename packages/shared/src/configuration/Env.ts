@@ -29,6 +29,11 @@ declare global {
       numWorkers?: number;
       turnstileSiteKey?: string;
       jwtAudience?: string;
+      // Optional API origin for standalone OpenPixel deployments. When set,
+      // it replaces the conventional https://api.<audience> origin.
+      apiOrigin?: string;
+      // Preview-only switch allowing ranked play with a random guest UUID.
+      allowGuestMatchmaking?: boolean;
       // Environment-scoped like turnstileSiteKey, but optional: a deployment
       // without one (dev, desktop shells) just keeps the inline Stripe flow
       // off.

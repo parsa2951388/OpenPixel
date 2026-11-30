@@ -42,6 +42,9 @@ export class MatchmakingModal extends BaseModal {
   private connectTimeout: ReturnType<typeof setTimeout> | null = null;
   private reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
   private watchdogTimeout: ReturnType<typeof setTimeout> | null = null;
+  private statusPollInterval: ReturnType<typeof setInterval> | null = null;
+  private playerToken: string | null = null;
+  private playerSite: string | null = null;
   private reconnectAttempts = 0;
   private intentionalClose = false;
   private leaveLobbyOnClose = true;
@@ -242,6 +245,72 @@ export class MatchmakingModal extends BaseModal {
   // (locked phone, dropped wifi). Left alone, that leaves a ghost in the
   // queue and games start short-handed — only the client can detect this,
   // so reconnect. Rejoining is safe: one account holds one queue slot.
+  private startStatusPolling(
+    socket: WebSocket,
+    playerId: string,
+    site: string | undefined,
+  ): void {
+    this.clearStatusPolling();
+    const poll = async () => {
+      if (
+        this.socket !== socket ||
+        socket.readyState !== WebSocket.OPEN ||
+        !this.isModalOpen ||
+        this.gameID !== null
+      ) {
+        return;
+      }
+      try {
+        const url = new URL(ClientEnv.jwtIssuer() + "/matchmaking/status");
+        url.searchParams.set("playerId", playerId);
+        url.searchParams.set("mode", this.mode);
+        if (site !== undefined) url.searchParams.set("site", site);
+        const response = await fetch(url.toString(), {
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!response.ok || this.socket !== socket) return;
+        this.handleMatchmakingMessage(await response.json());
+      } catch (error) {
+        console.warn("[Matchmaking] status poll failed", error);
+      }
+    };
+    void poll();
+    this.statusPollInterval = setInterval(() => void poll(), 2500);
+  }
+
+  private clearStatusPolling(): void {
+    if (this.statusPollInterval !== null) {
+      clearInterval(this.statusPollInterval);
+      this.statusPollInterval = null;
+    }
+  }
+
+  private handleMatchmakingMessage(data: {
+    type?: string;
+    count?: number;
+    clanCount?: number;
+    gameId?: string;
+  }): void {
+    this.resetWatchdog();
+    if (data.type === "queue-size") {
+      this.queueSize = {
+        count: Number(data.count || 0),
+        clanCount: data.clanCount,
+      };
+      return;
+    }
+    if (data.type === "match-assignment" && typeof data.gameId === "string") {
+      this.clearWatchdog();
+      this.clearStatusPolling();
+      this.intentionalClose = true;
+      this.socket?.close();
+      console.log(`matchmaking: got game ID: ${data.gameId}`);
+      this.gameID = data.gameId;
+      this.gameCheckInterval = setInterval(() => this.checkGame(), 1000);
+    }
+  }
+
   private resetWatchdog() {
     this.clearWatchdog();
     this.watchdogTimeout = setTimeout(() => {
@@ -395,30 +464,41 @@ export class MatchmakingModal extends BaseModal {
             ? {}
             : { clanTag: this.selectedClanTag }),
         };
+        this.playerToken = jwt;
+        this.playerSite = site ?? null;
+        const enqueueResponse = await fetch(
+          ClientEnv.jwtIssuer() + "/matchmaking/enqueue",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              playerId: jwt,
+              mode: this.mode,
+              ...(site === undefined ? {} : { site }),
+              ...(this.selectedClanTag === null
+                ? {}
+                : { clanTag: this.selectedClanTag }),
+            }),
+            signal: AbortSignal.timeout(8000),
+          },
+        );
+        if (!enqueueResponse.ok) {
+          throw new Error("Matchmaking queue rejected: " + enqueueResponse.status);
+        }
+        const queued = await enqueueResponse.json();
+        if (this.socket !== socket || socket.readyState !== WebSocket.OPEN) {
+          return;
+        }
         socket.send(JSON.stringify(message));
         this.connected = true;
-        // The server starts broadcasting queue-size once we're queued;
-        // from here on, silence means the connection is dead.
-        this.resetWatchdog();
+        this.handleMatchmakingMessage(queued);
+        this.startStatusPolling(socket, jwt, site);
         this.requestUpdate();
       }, 2000);
     };
     this.socket.onmessage = (event) => {
       console.log(event.data);
-      this.resetWatchdog();
-      const data = JSON.parse(event.data);
-      if (data.type === "queue-size") {
-        this.queueSize = { count: data.count, clanCount: data.clanCount };
-        return;
-      }
-      if (data.type === "match-assignment") {
-        this.clearWatchdog();
-        this.intentionalClose = true;
-        this.socket?.close();
-        console.log(`matchmaking: got game ID: ${data.gameId}`);
-        this.gameID = data.gameId;
-        this.gameCheckInterval = setInterval(() => this.checkGame(), 1000);
-      }
+      this.handleMatchmakingMessage(JSON.parse(event.data));
     };
     this.socket.onclose = (event: CloseEvent) => {
       const detail = `Matchmaking socket ${describeSocketClose(socket.url, event, openedAt)}`;
@@ -428,6 +508,7 @@ export class MatchmakingModal extends BaseModal {
         console.warn(detail);
       }
       this.clearWatchdog();
+      this.clearStatusPolling();
       this.queueSize = null;
       if (this.intentionalClose || this.gameID !== null) {
         return;
@@ -539,9 +620,11 @@ export class MatchmakingModal extends BaseModal {
     // portal player with no /users/@me from falling through to the
     // leaderboard read, which would dereference `false`. It also narrows the
     // type for that read.
+    const allowGuestMatchmaking = ClientEnv.allowGuestMatchmaking();
     if (
-      userMe === false ||
-      (!responseHasLinkedIdentity(userMe) && !portalSignedIn)
+      !allowGuestMatchmaking &&
+      (userMe === false ||
+        (!responseHasLinkedIdentity(userMe) && !portalSignedIn))
     ) {
       window.dispatchEvent(
         new CustomEvent("show-message", {
@@ -558,11 +641,29 @@ export class MatchmakingModal extends BaseModal {
     }
 
     const row =
-      this.mode === "2v2"
-        ? userMe.player.leaderboard?.twoVtwo
-        : userMe.player.leaderboard?.oneVone;
+      userMe === false
+        ? undefined
+        : this.mode === "2v2"
+          ? userMe.player.leaderboard?.twoVtwo
+          : userMe.player.leaderboard?.oneVone;
     this.elo = row?.elo ?? translateText("matchmaking_modal.no_elo");
-    this.selectedClanTag = this.selectedClanFrom(userMe);
+    this.selectedClanTag =
+      userMe === false ? null : this.selectedClanFrom(userMe);
+    // Clan wars requires account-backed clan membership and is not enabled
+    // by the guest-only OpenPixel preview API yet.
+    if (this.mode === "clanwars" && allowGuestMatchmaking) {
+      this.close();
+      window.dispatchEvent(
+        new CustomEvent("show-message", {
+          detail: {
+            message: "Clan Wars is not enabled in the OpenPixel preview yet.",
+            color: "red",
+            duration: 5000,
+          },
+        }),
+      );
+      return;
+    }
     // Clan wars is played for a clan: without one of the player's own clans
     // selected the service would only refuse the join.
     if (this.mode === "clanwars" && this.selectedClanTag === null) {
@@ -595,6 +696,18 @@ export class MatchmakingModal extends BaseModal {
     this.intentionalClose = true;
     this.socket?.close();
     this.clearWatchdog();
+    this.clearStatusPolling();
+    const queuedPlayerId = this.playerToken;
+    const queuedSite = this.playerSite;
+    if (queuedPlayerId && canceledLobbyId === null) {
+      void fetch(ClientEnv.jwtIssuer() + "/matchmaking/leave", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ playerId: queuedPlayerId }),
+      }).catch(() => undefined);
+    }
+    this.playerToken = null;
+    this.playerSite = null;
     if (this.connectTimeout) {
       clearTimeout(this.connectTimeout);
       this.connectTimeout = null;

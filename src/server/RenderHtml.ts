@@ -90,6 +90,11 @@ export async function renderHtmlContent(
     gameCreationRateMs: ServerEnv.gameCreationRate(),
     turnstileSiteKey: JSON.stringify(ServerEnv.turnstileSiteKey()),
     jwtAudience: JSON.stringify(ServerEnv.jwtAudience()),
+    apiOrigin:
+      ServerEnv.apiOrigin() === undefined
+        ? undefined
+        : JSON.stringify(ServerEnv.apiOrigin()),
+    allowGuestMatchmaking: ServerEnv.allowGuestMatchmaking(),
     // Environment-scoped like the two above (so the static per-version page
     // carries it too), but optional: absent when the deployment has no key,
     // and the guarded template line then drops out entirely.
