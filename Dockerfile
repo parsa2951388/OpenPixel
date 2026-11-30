@@ -33,7 +33,10 @@ COPY packages ./packages
 # container build runs build-prod from a copied tree.
 COPY scripts ./scripts
 
-ARG GIT_COMMIT=unknown
+# Render exposes RENDER_GIT_COMMIT to Docker builds as a build argument.
+# Keep GIT_COMMIT as the app's stable name, with an unknown fallback for local builds.
+ARG RENDER_GIT_COMMIT=unknown
+ARG GIT_COMMIT=${RENDER_GIT_COMMIT}
 ENV GIT_COMMIT="$GIT_COMMIT"
 RUN npm run build-prod
 
@@ -102,7 +105,10 @@ COPY src ./src
 COPY packages ./packages
 
 
-ARG GIT_COMMIT=unknown
+# Build arguments are scoped to a stage, so resolve the same commit again
+# for the final image that runs the server and serves commit.txt.
+ARG RENDER_GIT_COMMIT=unknown
+ARG GIT_COMMIT=${RENDER_GIT_COMMIT}
 RUN echo "$GIT_COMMIT" > static/commit.txt
 
 ENV GIT_COMMIT="$GIT_COMMIT"
