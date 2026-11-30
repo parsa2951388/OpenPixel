@@ -3,18 +3,17 @@ import { describe, expect, it } from "vitest";
 
 const dockerfileUrl = new URL("../../Dockerfile", import.meta.url);
 
-function stageBody(dockerfile: string, header: string): string {
-  const escapedHeader = header.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = dockerfile.match(
-    new RegExp(
-      `^FROM ${escapedHeader}\\s*$([\\s\\S]*?)(?=^FROM |\\s*$)`,
-      "m",
-    ),
-  );
-  if (!match) {
-    throw new Error(`Dockerfile stage not found: FROM ${header}`);
+function stageBody(dockerfile: string, expectedHeader: string): string {
+  const stage = dockerfile
+    .split(/^FROM\\s+/m)
+    .slice(1)
+    .find((block) => block.split(/\\r?\\n/, 1)[0]?.trim() === expectedHeader);
+
+  if (!stage) {
+    throw new Error(`Dockerfile stage not found: FROM ${expectedHeader}`);
   }
-  return match[1];
+
+  return stage.slice(stage.indexOf("\\n") + 1);
 }
 
 describe("Docker image git commit metadata", () => {
