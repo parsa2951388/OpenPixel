@@ -303,7 +303,7 @@ export class AtlasMap extends LitElement {
     const [left, top] = this.position(pin);
     if (left < 0 || left > 100 || top < 0 || top > 100) return nothing;
     return html`<span
-      class="pointer-events-none absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-aquarius [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]"
+      class="pointer-events-none absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-[#344b5c] [text-shadow:0_1px_0_rgba(255,255,255,0.72)]"
       style="left: ${left}%; ${
         labelsBelow.has(pin)
           ? `top: calc(${top}% + 10px)`
@@ -353,7 +353,7 @@ export class AtlasMap extends LitElement {
     const buttonClass =
       "flex h-8 w-8 items-center justify-center text-lg font-bold text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent";
     return html`<div
-      class="absolute right-2 top-2 z-20 flex flex-col overflow-hidden rounded-lg border border-white/10 bg-black/50 backdrop-blur-sm"
+      class="absolute right-2 top-2 z-20 flex flex-col overflow-hidden rounded-lg border border-white/20 bg-slate-900/85"
       @pointerdown=${(event: Event) => event.stopPropagation()}
     >
       <button
@@ -405,7 +405,7 @@ export class AtlasMap extends LitElement {
 
   private renderLegend() {
     return html`<div
-      class="pointer-events-none absolute bottom-2 left-2 z-20 flex items-center gap-3 rounded-lg bg-black/50 px-2.5 py-1.5 text-[11px] text-white/70 backdrop-blur-sm"
+      class="pointer-events-none absolute bottom-2 left-2 z-20 flex items-center gap-3 rounded-lg border border-white/15 bg-slate-900/85 px-2.5 py-1.5 text-[11px] text-white/85"
     >
       <span class="flex items-center gap-1.5">
         <span
@@ -425,7 +425,7 @@ export class AtlasMap extends LitElement {
     return html`<div class="@container relative">
       <div
         data-atlas-frame
-        class="relative w-full select-none overflow-hidden rounded-xl border border-white/10 bg-slate-950/60 ${
+        class="relative w-full select-none overflow-hidden rounded-xl border border-[#e6ddc9]/70 bg-[#4785b5] shadow-[0_12px_30px_rgba(0,0,0,0.22)] ${
           this.zoomed ? "cursor-grab active:cursor-grabbing" : ""
         }"
         style="aspect-ratio: ${ATLAS_MAP_WIDTH} / ${ATLAS_MAP_HEIGHT}; touch-action: ${
@@ -453,14 +453,14 @@ export class AtlasMap extends LitElement {
             d=${this.paths.sphere}
             vector-effect="non-scaling-stroke"
             stroke-width="0.75"
-            class="fill-slate-900/80 stroke-slate-500/30"
+            class="fill-[#4785b5] stroke-[#d7dfd5]/60"
           ></path>
           <path
             d=${this.paths.land}
             fill-rule="evenodd"
             vector-effect="non-scaling-stroke"
             stroke-width="0.75"
-            class="fill-slate-700/60 stroke-slate-400/30"
+            class="fill-[#a9c18c] stroke-[#e8d9b8]/95"
           ></path>
         </svg>
         ${continents.map((pin) => this.renderContinentLabel(pin))}
