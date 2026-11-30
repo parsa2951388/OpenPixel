@@ -157,6 +157,7 @@ export class ClientEnv {
     }
     ClientEnv.values = {
       gameEnv: parseGameEnv(bc.gameEnv),
+      gameCreationRateMs: bc.gameCreationRateMs,
       // Worker-count source, when the page carries one: web shells inject
       // the cluster map + own letter; desktop shells predating the map
       // inject the numWorkers scalar. Either shape hydrates — the shell
@@ -272,7 +273,10 @@ export class ClientEnv {
     return 100;
   }
   static gameCreationRate(): number {
-    return ClientEnv.env() === GameEnv.Dev ? 5 * 1000 : 2 * 60 * 1000;
+    return (
+      ClientEnv.get().gameCreationRateMs ??
+      (ClientEnv.env() === GameEnv.Dev ? 5 * 1000 : 2 * 60 * 1000)
+    );
   }
   static workerIndex(gameID: GameID): number {
     return simpleHash(gameID) % ClientEnv.numWorkers();
@@ -658,6 +662,7 @@ export function deriveShareBase(
 
 export interface ClientEnvValues {
   gameEnv: GameEnv;
+  gameCreationRateMs?: number;
   // A worker-count source, when the page names a server at all: cluster +
   // instanceLetter from a web shell, or the legacy numWorkers scalar from a
   // desktop shell that predates the cluster map. A static page carries

@@ -75,6 +75,16 @@ describe("a page carrying only environment values", () => {
     expect(ClientEnv.jwtIssuer()).toBe("https://api.openfront.io");
   });
 
+  it("uses the server-provided lobby countdown when present", () => {
+    (window as any).BOOTSTRAP_CONFIG.gameCreationRateMs = 60_000;
+    ClientEnv.reset();
+    expect(ClientEnv.gameCreationRate()).toBe(60_000);
+  });
+
+  it("keeps the production default for older pages without the override", () => {
+    expect(ClientEnv.gameCreationRate()).toBe(2 * 60 * 1000);
+  });
+
   it("reports no instance id rather than throwing", () => {
     // Only a server that renders the page knows its own instance id. A
     // static page has none, and the API ignores the value anyway
