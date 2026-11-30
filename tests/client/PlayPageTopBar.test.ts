@@ -16,8 +16,8 @@ vi.mock("@openfront/shared/AssetUrls", () => ({
   assetUrl: (path: string) => path,
 }));
 
-// Rendering play-page mounts its children too (steam-wishlist, cosmetic
-// background, …), and some reach for browser APIs jsdom doesn't ship.
+// Rendering play-page mounts its children too (cosmetic background and nav
+// controls), and some reach for browser APIs jsdom doesn't ship.
 vi.stubGlobal(
   "ResizeObserver",
   class {
@@ -60,7 +60,9 @@ describe("play-page mobile top bar", () => {
     });
 
     it("constrains the centered wordmark so it cannot collide with utility icons", () => {
-      const brand = el.querySelector('[role="img"][aria-label="OpenPixel — Pixel Strategy Command"]')!;
+      const brand = el.querySelector(
+        '[role="img"][aria-label="OpenPixel — Pixel Strategy Command"]',
+      )!;
       const title = brand.querySelector("span > span")!;
       const subtitle = brand.querySelector("span > span:nth-child(2)")!;
       expect(brand.className).toContain("min-w-0");
