@@ -45,6 +45,15 @@ describe("page-footer version line", () => {
     expect(footer.querySelector(".footer-version")).toBeNull();
   });
 
+  it("does not render a Steam promotion in the footer", async () => {
+    window.openfrontDesktop = undefined;
+    await mount();
+
+    expect(
+      footer.querySelector("steam-wishlist-button, iframe[src*='store.steampowered.com']"),
+    ).toBeNull();
+  });
+
   it("renders the game version alone when the shell reports no version", async () => {
     window.openfrontDesktop = { steam: {} };
     await mount();
