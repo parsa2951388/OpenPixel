@@ -159,7 +159,7 @@ export class NavUtilityIcons extends LitElement {
   };
 
   private buttonClass(): string {
-    const box = this.size === "mobile" ? "w-9 h-9" : "w-10 h-10";
+    const box = this.size === "mobile" ? "w-8 h-8" : "w-10 h-10";
     return (
       `nav-menu-item flex items-center justify-center ${box} rounded-full ` +
       "text-white/70 hover:text-malibu-blue cursor-pointer transition-colors " +
@@ -351,10 +351,10 @@ export class NavUtilityIcons extends LitElement {
   private renderDot(color: string): TemplateResult {
     return html`
       <span
-        class="absolute top-0 right-0 w-2 h-2 ${color} rounded-full animate-ping pointer-events-none"
+        class="absolute top-1 right-1 w-1.5 h-1.5 ${color} rounded-full animate-ping pointer-events-none"
       ></span>
       <span
-        class="absolute top-0 right-0 w-2 h-2 ${color} rounded-full pointer-events-none"
+        class="absolute top-1 right-1 w-1.5 h-1.5 ${color} rounded-full ring-2 ring-surface pointer-events-none"
       ></span>
     `;
   }
