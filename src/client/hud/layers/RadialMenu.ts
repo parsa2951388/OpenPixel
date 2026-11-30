@@ -465,7 +465,7 @@ export class RadialMenu implements Controller {
         const baseColor = disabled
           ? this.config.disabledColor
           : (resolveColor(d.data, this.params) ?? "#1e3a5f");
-        const opacity = disabled ? 0.4 : 0.82;
+        const opacity = disabled ? 0.4 : 0.94;
 
         const normalColor =
           d3.color(baseColor)?.copy({ opacity: opacity })?.toString() ??
