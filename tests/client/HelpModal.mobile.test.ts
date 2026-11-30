@@ -86,6 +86,16 @@ describe("HelpModal mobile rendering", () => {
     expect(content?.hidden).toBe(false);
   });
 
+  it("keeps the in-game tutorial and avoids embedding third-party video branding", async () => {
+    const modal = await mountHelpModal();
+    const guide = modal.querySelector<HTMLElement>("#openpixel-video-guide");
+
+    expect(guide).not.toBeNull();
+    expect(guide?.querySelector("iframe, video")).toBeNull();
+    expect(modal.querySelector("#tutorial-video-iframe")).toBeNull();
+    expect(modal.querySelector("#tutorial-video-player")).toBeNull();
+  });
+
   it("shows Hotkeys on a non-touch device", async () => {
     setPrimaryPointerIsTouch(false);
 

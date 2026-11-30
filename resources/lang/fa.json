@@ -1283,7 +1283,8 @@
     "ui_wilderness": "بیابان",
     "ui_your_team": "تیم شما:",
     "video_tutorial": "ویدیو آموزشی",
-    "video_tutorial_title": "آموزش OpenPixel"
+    "video_tutorial_title": "آموزش OpenPixel",
+    "video_tutorial_desc": "ویدیوی آموزشی اختصاصی OpenPixel در حال آماده‌سازی است. برای یادگیری کنترل‌ها و سازوکارهای اصلی بازی، آموزش درون‌بازی بالا را شروع کنید."
   },
   "host_modal": {
     "anonymous_players": "بازیکنان ناشناس",
