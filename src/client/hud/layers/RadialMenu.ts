@@ -790,9 +790,12 @@ export class RadialMenu implements Controller {
             (item) => item.className === "cost",
           )?.text;
           const center = arc.centroid(d);
+          const radialLength = Math.max(1, Math.hypot(center[0], center[1]));
+          const radialX = center[0] / radialLength;
+          const radialY = center[1] / radialLength;
           const label = title
-            ? title.length > 14
-              ? `${title.slice(0, 13)}…`
+            ? title.length > 12
+              ? `${title.slice(0, 11)}…`
               : title
             : d.data.name;
           if (label) {
@@ -800,8 +803,8 @@ export class RadialMenu implements Controller {
               .append("text")
               .attr("class", "radial-menu-label")
               .attr("text-anchor", "middle")
-              .attr("x", center[0])
-              .attr("y", center[1] + 18)
+              .attr("x", center[0] + radialX * 13)
+              .attr("y", center[1] + radialY * 13)
               .attr("fill", "#f0f5f8")
               .attr("stroke", "#17334d")
               .attr("stroke-width", "2")
@@ -817,8 +820,8 @@ export class RadialMenu implements Controller {
               .append("text")
               .attr("class", "radial-menu-cost")
               .attr("text-anchor", "middle")
-              .attr("x", center[0])
-              .attr("y", center[1] + 29)
+              .attr("x", center[0] + radialX * 25)
+              .attr("y", center[1] + radialY * 25)
               .attr("fill", "#f1c66f")
               .attr("stroke", "#17334d")
               .attr("stroke-width", "1.7")
