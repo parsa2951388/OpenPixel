@@ -1744,6 +1744,7 @@
     "firefox_warning": "OpenPixel با [مرورگرهای مبتنی بر فایرفاکس](https://simple.wikipedia.org/wiki/Web_browsers_based_on_Firefox) عملکرد خوبی ندارد. برای بهترین عملکرد، توصیه می‌کنیم از [مرورگر مبتنی بر کرومیوم](https://en.wikipedia.org/wiki/Chromium_(web_browser)#Browsers_based_on_Chromium) استفاده کنید.",
     "go_to_item": "رفتن به آیتم {num}",
     "news": "تازه‌ها",
+    "openpixel_tutorial_desc": "اصول OpenPixel را در یک مسابقهٔ راهنمای کوتاه یاد بگیرید. آموزش درون‌بازی را شروع کنید تا اسپاون، گسترش قلمرو و مدیریت ارتش را تمرین کنید.",
     "tournament": "تورنمنت",
     "tutorial": "آموزشی",
     "warning": "هشدار"
