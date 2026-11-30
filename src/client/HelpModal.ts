@@ -1,12 +1,7 @@
 import { assetUrl } from "@openfront/shared/AssetUrls";
 import { html } from "lit";
-import { customElement, query, state } from "lit/decorators.js";
-import {
-  DESKTOP_TUTORIAL_VIDEO_URL,
-  textDirection,
-  translateText,
-  TUTORIAL_VIDEO_URL,
-} from "../client/Utils";
+import { customElement, state } from "lit/decorators.js";
+import { textDirection, translateText } from "../client/Utils";
 import { BaseModal } from "./components/BaseModal";
 import "./components/Difficulties";
 import { modalHeader } from "./components/ui/ModalHeader";
@@ -20,8 +15,6 @@ export class HelpModal extends BaseModal {
   protected routerName = "help";
 
   @state() private keybinds: Record<string, string> = this.getKeybinds();
-  @query("#tutorial-video-iframe") private videoIframe?: HTMLIFrameElement;
-  @query("#tutorial-video-player") private videoPlayer?: HTMLVideoElement;
   private keyboardLayout = new KeyboardLayoutController(this);
 
   private handleKeyboardDetected = () => {
@@ -149,7 +142,7 @@ export class HelpModal extends BaseModal {
             </button>
           </section>
 
-          <!-- Video Tutorial Section -->
+          <!-- OpenPixel-owned tutorial copy; do not embed upstream video metadata. -->
           <div class="flex items-center gap-3 mb-3">
             <div class="text-blue-400">
               <svg
@@ -175,33 +168,16 @@ export class HelpModal extends BaseModal {
             ></div>
           </div>
           <section
+            id="openpixel-video-guide"
             class="bg-white/5 rounded-xl border border-white/10 overflow-hidden mb-8"
           >
-            <div class="relative w-full h-0 pb-[56.25%]">
-              ${
-                Platform.isElectron
-                  ? html`<video
-                      id="tutorial-video-player"
-                      class="absolute top-0 left-0 w-full h-full"
-                      src="${DESKTOP_TUTORIAL_VIDEO_URL}"
-                      title="${translateText(
-                        "help_modal.video_tutorial_title",
-                      )}"
-                      controls
-                      preload="metadata"
-                    ></video>`
-                  : html`<iframe
-                      id="tutorial-video-iframe"
-                      class="absolute top-0 left-0 w-full h-full"
-                      src="${this.isModalOpen ? TUTORIAL_VIDEO_URL : ""}"
-                      title="${translateText(
-                        "help_modal.video_tutorial_title",
-                      )}"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen
-                    ></iframe>`
-              }
+            <div class="flex min-h-40 flex-col items-center justify-center gap-2 px-6 py-10 text-center">
+              <h4 class="text-sm font-semibold text-white">
+                ${translateText("help_modal.video_tutorial_title")}
+              </h4>
+              <p class="max-w-xl text-sm leading-relaxed text-gray-300">
+                ${translateText("help_modal.video_tutorial_desc")}
+              </p>
             </div>
           </section>
 
@@ -1360,19 +1336,5 @@ export class HelpModal extends BaseModal {
 
   protected onOpen(): void {
     this.keybinds = this.getKeybinds();
-    // Restore the video src when modal opens
-    if (this.videoIframe) {
-      this.videoIframe.src = TUTORIAL_VIDEO_URL;
-    }
-  }
-
-  protected onClose(): void {
-    // Clear the iframe src to stop video playback
-    if (this.videoIframe) {
-      this.videoIframe.src = "";
-    }
-    // The desktop <video> keeps its src -- the file is local, so unlike the
-    // YouTube iframe there is nothing to unload; pausing is enough.
-    this.videoPlayer?.pause();
   }
 }
