@@ -1704,7 +1704,8 @@
     "ui_wilderness": "Wilderness",
     "ui_your_team": "Your team:",
     "video_tutorial": "Video Tutorial",
-    "video_tutorial_title": "OpenPixel Tutorial"
+    "video_tutorial_title": "OpenPixel Tutorial",
+    "video_tutorial_desc": "The dedicated OpenPixel video guide is being prepared. Use the in-game tutorial above to learn the controls and core mechanics."
   },
   "host_modal": {
     "anonymous_players": "Anonymous players",
