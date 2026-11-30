@@ -22,7 +22,7 @@ describe("Docker image git commit metadata", () => {
     const buildStage = stageBody(dockerfile, "base AS build");
     const runtimeStage = stageBody(dockerfile, "base");
 
-    const gitCommitArg = "ARG GIT_COMMIT=" + "$" + "{RENDER_GIT_COMMIT}";
+    const gitCommitArg = 'ARG GIT_COMMIT=${RENDER_GIT_COMMIT}';
     for (const stage of [buildStage, runtimeStage]) {
       expect(stage).toContain("ARG RENDER_GIT_COMMIT=unknown");
       expect(stage).toContain(gitCommitArg);
