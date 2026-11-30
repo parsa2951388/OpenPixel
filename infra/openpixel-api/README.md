@@ -15,5 +15,8 @@ This Worker is an OpenPixel-owned preview API. It does not proxy to OpenFront's 
 
 Guest matchmaking is deliberately scoped to the OpenPixel preview. This is not a production account/authentication API; Google login, persistent accounts, purchases, rankings and clan wars are not implemented here.
 
+## Database migration
+Apply `schema.sql` once to the `openpixel-multiplayer` D1 database before the first deployment. Schema creation is intentionally not performed on live request paths.
+
 ## Bindings
-The deployed Worker requires a D1 binding named `DB` and a secret named `API_KEY`.
+The deployed preview Worker uses a D1 binding named `DB` and a preview-only API key binding named `API_KEY`. The current preview binding is plain text to make the test deployment manageable through the available account controls. Rotate it to a Cloudflare secret before any production use.

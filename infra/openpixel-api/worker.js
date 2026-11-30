@@ -5,45 +5,8 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:5173",
 ]);
 
-let schemaReady;
-
-async function ensureSchema(env) {
-  if (!schemaReady) {
-    schemaReady = env.DB.exec(`
-      CREATE TABLE IF NOT EXISTS servers (
-        site TEXT NOT NULL,
-        letter TEXT NOT NULL,
-        host TEXT NOT NULL,
-        version TEXT NOT NULL,
-        num_workers INTEGER NOT NULL,
-        live_games INTEGER NOT NULL DEFAULT 0,
-        state TEXT NOT NULL DEFAULT 'open',
-        last_seen_at INTEGER NOT NULL,
-        PRIMARY KEY (site, letter)
-      );
-      CREATE INDEX IF NOT EXISTS servers_last_seen ON servers(last_seen_at);
-      CREATE TABLE IF NOT EXISTS matchmaking_queue (
-        player_id TEXT PRIMARY KEY,
-        mode TEXT NOT NULL,
-        site TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'queued',
-        game_id TEXT,
-        team_index INTEGER,
-        created_at INTEGER NOT NULL,
-        expires_at INTEGER NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS matchmaking_waiting
-        ON matchmaking_queue(site, mode, status, created_at);
-      CREATE INDEX IF NOT EXISTS matchmaking_game
-        ON matchmaking_queue(game_id, status);
-    `).catch((error) => {
-      schemaReady = null;
-      throw error;
-    });
-  }
-  await schemaReady;
-}
-
+// Database schema is managed by infra/openpixel-api/schema.sql.
+ // Keep DDL off the request path: each request assumes the migration has run.
 function isUuid(value) {
   return typeof value === "string" &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
@@ -312,7 +275,6 @@ export default {
     }
 
     try {
-      await ensureSchema(env);
       if (path === "/__health" && request.method === "GET") return await health(request, env);
       if (path === "/cluster/checkin" && request.method === "POST") return await registerServer(request, env);
       if (path === "/cluster.json" && request.method === "GET") return await serverList(request, env, url);
