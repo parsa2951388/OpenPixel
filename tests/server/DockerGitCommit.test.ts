@@ -5,15 +5,15 @@ const dockerfileUrl = new URL("../../Dockerfile", import.meta.url);
 
 function stageBody(dockerfile: string, expectedHeader: string): string {
   const stage = dockerfile
-    .split(/^FROM\\s+/m)
+    .split(/^FROM\s+/m)
     .slice(1)
-    .find((block) => block.split(/\\r?\\n/, 1)[0]?.trim() === expectedHeader);
+    .find((block) => block.split(/\r?\n/, 1)[0]?.trim() === expectedHeader);
 
   if (!stage) {
-    throw new Error(`Dockerfile stage not found: FROM ${expectedHeader}`);
+    throw new Error(\`Dockerfile stage not found: FROM \${expectedHeader}\`);
   }
 
-  return stage.slice(stage.indexOf("\\n") + 1);
+  return stage.slice(stage.indexOf("\n") + 1);
 }
 
 describe("Docker image git commit metadata", () => {
@@ -22,9 +22,10 @@ describe("Docker image git commit metadata", () => {
     const buildStage = stageBody(dockerfile, "base AS build");
     const runtimeStage = stageBody(dockerfile, "base");
 
+    const gitCommitArg = "ARG GIT_COMMIT=" + "$" + "{RENDER_GIT_COMMIT}";
     for (const stage of [buildStage, runtimeStage]) {
       expect(stage).toContain("ARG RENDER_GIT_COMMIT=unknown");
-      expect(stage).toContain("ARG GIT_COMMIT=${RENDER_GIT_COMMIT}");
+      expect(stage).toContain(gitCommitArg);
       expect(stage).toContain('ENV GIT_COMMIT="$GIT_COMMIT"');
     }
 
