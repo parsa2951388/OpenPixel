@@ -43,7 +43,7 @@ export class MapPicker extends LitElement {
     new Map();
   @property({ attribute: false }) onSelectMap?: (map: GameMapType) => void;
   @property({ attribute: false }) onSelectRandom?: () => void;
-  @state() private activeTab: MapTab = "featured";
+  @state() private activeTab: MapTab = "atlas";
   @state() private expandedCategories: Set<string> = new Set();
   @state() private favorites: GameMapType[] = getFavoriteMaps();
 
@@ -335,7 +335,7 @@ export class MapPicker extends LitElement {
   render() {
     const isSearching = this.searchQuery.trim().length > 0;
     return html`
-      <div class="space-y-8">
+      <div class="space-y-4">
         <div class="w-full flex items-center gap-2">
           ${
             isSearching

@@ -324,10 +324,12 @@ export class RadialMenu implements Controller {
     this.tooltipElement.className = "radial-tooltip";
     this.tooltipElement.style.position = "absolute";
     this.tooltipElement.style.pointerEvents = "none";
-    this.tooltipElement.style.background = "rgba(12, 35, 64, 0.88)";
-    this.tooltipElement.style.color = "white";
-    this.tooltipElement.style.padding = "6px 10px";
-    this.tooltipElement.style.borderRadius = "6px";
+    this.tooltipElement.style.background = "rgba(12, 35, 57, 0.98)";
+    this.tooltipElement.style.color = "#f3f7fa";
+    this.tooltipElement.style.padding = "8px 11px";
+    this.tooltipElement.style.border = "1px solid rgba(167, 197, 216, 0.28)";
+    this.tooltipElement.style.borderRadius = "10px";
+    this.tooltipElement.style.boxShadow = "0 12px 30px rgba(0, 0, 0, 0.36)";
     this.tooltipElement.style.fontSize = "12px";
     this.tooltipElement.style.zIndex = "10000";
     this.tooltipElement.style.maxWidth = "250px";
@@ -349,7 +351,7 @@ export class RadialMenu implements Controller {
   }
 
   private getInnerRadiusForLevel(level: number): number {
-    return level === 0 ? 40 : 50 + 25;
+    return level === 0 ? this.config.mainMenuInnerRadius : 75;
   }
 
   private getOuterRadiusForLevel(level: number): number {
@@ -385,7 +387,7 @@ export class RadialMenu implements Controller {
     const pie = d3
       .pie<MenuElement>()
       .value(() => 1)
-      .padAngle(0.03)
+      .padAngle(0.018)
       .startAngle(offset)
       .endAngle(2 * Math.PI + offset);
 
@@ -431,7 +433,7 @@ export class RadialMenu implements Controller {
         const color = disabled
           ? this.config.disabledColor
           : (resolveColor(d.data, this.params) ?? "#1e3a5f");
-        const opacity = disabled ? 0.4 : 0.82;
+        const opacity = disabled ? 0.4 : 0.94;
 
         if (d.data.id === this.selectedItemId && this.currentLevel > level) {
           return color;
@@ -439,7 +441,8 @@ export class RadialMenu implements Controller {
 
         return d3.color(color)?.copy({ opacity: opacity })?.toString() ?? color;
       })
-      .attr("stroke", "none")
+      .attr("stroke", "rgba(224, 234, 241, 0.26)")
+      .attr("stroke-width", "1")
       .style("cursor", (d) =>
         this.params === null || d.data.disabled(this.params)
           ? "not-allowed"
@@ -462,7 +465,7 @@ export class RadialMenu implements Controller {
         const baseColor = disabled
           ? this.config.disabledColor
           : (resolveColor(d.data, this.params) ?? "#1e3a5f");
-        const opacity = disabled ? 0.4 : 0.82;
+        const opacity = disabled ? 0.4 : 0.94;
 
         const normalColor =
           d3.color(baseColor)?.copy({ opacity: opacity })?.toString() ??
@@ -583,7 +586,7 @@ export class RadialMenu implements Controller {
       const color = disabled
         ? this.config.disabledColor
         : (resolveColor(d.data, this.params) ?? "#333333");
-      const opacity = disabled ? 0.4 : 0.82;
+      const opacity = disabled ? 0.4 : 0.94;
 
       if (d.data.timerFraction) {
         path.attr("fill", `url(#timer-gradient-${d.data.id})`);
@@ -692,6 +695,12 @@ export class RadialMenu implements Controller {
         const contentId = d.data.id;
         const content = d3.select(`g[data-id="${contentId}"]`);
         const disabled = this.isItemDisabled(d.data);
+        // Build/attack submenus show the actual translated item name and live
+        // price directly on each wedge, so touch users do not need hover.
+        const iconLabelOffset =
+          this.currentLevel > 0 && !!d.data.icon && !!d.data.tooltipItems?.length
+            ? 8
+            : 0;
 
         if (d.data.renderType && this.params) {
           const stateKey = this.getStateKeyByType(
@@ -726,20 +735,24 @@ export class RadialMenu implements Controller {
             .style("opacity", disabled ? 0.5 : 1)
             .text(d.data.text);
         } else {
+          const itemIconSize =
+            iconLabelOffset > 0
+              ? Math.min(this.config.iconSize, 26)
+              : this.config.iconSize;
           const imgSel = content
             .append("image")
             .attr("xlink:href", d.data.icon!)
-            .attr("width", this.config.iconSize)
-            .attr("height", this.config.iconSize)
-            .attr("x", arc.centroid(d)[0] - this.config.iconSize / 2)
-            .attr("y", arc.centroid(d)[1] - this.config.iconSize / 2)
+            .attr("width", itemIconSize)
+            .attr("height", itemIconSize)
+            .attr("x", arc.centroid(d)[0] - itemIconSize / 2)
+            .attr("y", arc.centroid(d)[1] - itemIconSize / 2 - iconLabelOffset)
             .attr("opacity", disabled ? 0.5 : 1);
 
           void getSvgAspectRatio(d.data.icon!).then((aspect) => {
             if (!aspect || aspect === 1) return;
 
-            let width = this.config.iconSize;
-            let height = this.config.iconSize;
+            let width = itemIconSize;
+            let height = itemIconSize;
             const biggerLength = Math.round(width * aspect);
             if (aspect > 1) {
               width = biggerLength;
@@ -751,7 +764,7 @@ export class RadialMenu implements Controller {
               .attr("width", width)
               .attr("height", height)
               .attr("x", arc.centroid(d)[0] - width / 2)
-              .attr("y", arc.centroid(d)[1] - height / 2);
+              .attr("y", arc.centroid(d)[1] - height / 2 - iconLabelOffset);
           });
 
           if (this.params && d.data.cooldown?.(this.params)) {
@@ -766,6 +779,57 @@ export class RadialMenu implements Controller {
               .attr("font-weight", "bold")
               .attr("x", arc.centroid(d)[0] - this.config.iconSize / 4)
               .attr("y", arc.centroid(d)[1] + this.config.iconSize / 2 + 7);
+          }
+        }
+
+        if (iconLabelOffset > 0 && d.data.tooltipItems) {
+          const title = d.data.tooltipItems.find(
+            (item) => item.className === "title",
+          )?.text;
+          const cost = d.data.tooltipItems.find(
+            (item) => item.className === "cost",
+          )?.text;
+          const center = arc.centroid(d);
+          const radialLength = Math.max(1, Math.hypot(center[0], center[1]));
+          const radialX = center[0] / radialLength;
+          const radialY = center[1] / radialLength;
+          const label = title
+            ? title.length > 12
+              ? `${title.slice(0, 11)}…`
+              : title
+            : d.data.name;
+          if (label) {
+            content
+              .append("text")
+              .attr("class", "radial-menu-label")
+              .attr("text-anchor", "middle")
+              .attr("x", center[0] + radialX * 13)
+              .attr("y", center[1] + radialY * 13)
+              .attr("fill", "#f0f5f8")
+              .attr("stroke", "#17334d")
+              .attr("stroke-width", "2")
+              .style("paint-order", "stroke")
+              .attr("font-size", "8px")
+              .attr("font-weight", "700")
+              .attr("font-family", "Arial, sans-serif")
+              .text(label);
+          }
+          if (cost) {
+            const price = cost.length > 13 ? `${cost.slice(0, 12)}…` : cost;
+            content
+              .append("text")
+              .attr("class", "radial-menu-cost")
+              .attr("text-anchor", "middle")
+              .attr("x", center[0] + radialX * 25)
+              .attr("y", center[1] + radialY * 25)
+              .attr("fill", "#f1c66f")
+              .attr("stroke", "#17334d")
+              .attr("stroke-width", "1.7")
+              .style("paint-order", "stroke")
+              .attr("font-size", "7.5px")
+              .attr("font-weight", "800")
+              .attr("font-family", "Arial, sans-serif")
+              .text(price);
           }
         }
 
@@ -1223,7 +1287,7 @@ export class RadialMenu implements Controller {
         const color = disabled
           ? this.config.disabledColor
           : (resolveColor(item, this.params) ?? "#333333");
-        const opacity = disabled ? 0.4 : 0.82;
+        const opacity = disabled ? 0.4 : 0.94;
 
         // Update path appearance (skip fill for timer items — gradient handles it)
         if (!item.timerFraction) {

@@ -174,10 +174,10 @@ export class BuildMenu extends LitElement implements Controller {
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 9999;
-      background-color: #1e1e1e;
-      padding: 15px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-      border-radius: 10px;
+      background-color: #132d47;
+      padding: 12px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.48);
+      border-radius: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -186,7 +186,10 @@ export class BuildMenu extends LitElement implements Controller {
       overflow-y: auto;
     }
     .build-description {
+      color: #a9bdcd;
       font-size: 0.6rem;
+      line-height: 1.2;
+      text-align: center;
     }
     .build-row {
       display: flex;
@@ -196,14 +199,14 @@ export class BuildMenu extends LitElement implements Controller {
     }
     .build-button {
       position: relative;
-      width: 120px;
-      height: 140px;
-      border: 2px solid #444;
-      background-color: #2c2c2c;
+      width: 108px;
+      height: 124px;
+      border: 1px solid rgba(167, 197, 216, 0.28);
+      background-color: #1b405e;
       color: white;
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -213,17 +216,17 @@ export class BuildMenu extends LitElement implements Controller {
       gap: 5px;
     }
     .build-button:not(:disabled):hover {
-      background-color: #3a3a3a;
+      background-color: #245174;
       transform: scale(1.05);
-      border-color: #666;
+      border-color: rgba(183, 216, 233, 0.58);
     }
     .build-button:not(:disabled):active {
-      background-color: #4a4a4a;
+      background-color: #2d6388;
       transform: scale(0.95);
     }
     .build-button:disabled {
-      background-color: #1a1a1a;
-      border-color: #333;
+      background-color: #10243a;
+      border-color: rgba(167, 197, 216, 0.14);
       cursor: not-allowed;
       opacity: 0.7;
     }
@@ -238,13 +241,19 @@ export class BuildMenu extends LitElement implements Controller {
       margin-bottom: 5px;
     }
     .build-name {
-      font-size: 14px;
+      color: #f3f7fa;
+      font-size: 13px;
       font-weight: bold;
       margin-bottom: 5px;
       text-align: center;
     }
     .build-cost {
-      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #f1c66f;
+      font-size: 13px;
+      font-weight: 800;
     }
     .hidden {
       display: none !important;
@@ -315,8 +324,9 @@ export class BuildMenu extends LitElement implements Controller {
 
     @media (max-width: 480px) {
       .build-menu {
+        width: 92vw;
         padding: 8px;
-        max-height: 70vh;
+        max-height: 72dvh;
       }
       .build-button {
         width: calc(50% - 6px);
